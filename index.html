@@ -4,157 +4,64 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QARD HASAN | সুদমুক্ত সহযোগিতা</title>
+<title>QARD HASAN</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,sans-serif;
+  background:#f3f7f4;
+  color:#173b2c;
 }
-
-body {
-  background: #f5f8f6;
-  color: #173b2c;
+header{
+  background:#075b40;color:white;
+  padding:18px 5%;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:12px;flex-wrap:wrap;
 }
-
-header {
-  background: #075b40;
-  color: white;
-  padding: 20px 6%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
+.logo{font-size:22px;font-weight:bold}
+button{
+  border:0;padding:12px 18px;
+  border-radius:8px;cursor:pointer;
+  font-weight:bold;
 }
-
-.logo {
-  font-size: 23px;
-  font-weight: bold;
-  letter-spacing: 1px;
+.primary{background:#08764f;color:white}
+.secondary{background:#e5f2e9;color:#075b40}
+.logout{background:#fff;color:#075b40}
+.container{max-width:950px;margin:30px auto;padding:0 16px}
+.card{
+  background:white;padding:22px;
+  border-radius:14px;margin-bottom:18px;
+  box-shadow:0 4px 18px #00000008;
 }
-
-nav a {
-  color: white;
-  text-decoration: none;
-  margin-left: 15px;
-  font-size: 14px;
+h2{margin-bottom:18px}
+h3{margin-bottom:12px}
+input,select,textarea{
+  width:100%;padding:13px;
+  border:1px solid #d5e2d9;
+  border-radius:8px;margin:8px 0 15px;
+  font-size:15px;background:white;
 }
-
-.hero {
-  text-align: center;
-  padding: 75px 20px;
-  background: linear-gradient(135deg,#064e3b,#12845d);
-  color: white;
+label{font-weight:bold;font-size:14px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:12px;
 }
-
-.hero h1 {
-  font-size: 38px;
-  margin-bottom: 15px;
+.stat{background:#eaf5ed;padding:18px;border-radius:12px}
+.stat strong{display:block;font-size:23px;margin-top:8px;color:#08764f}
+.hidden{display:none!important}
+.message{margin:12px 0;padding:12px;border-radius:8px;background:#edf5ef;line-height:1.6}
+.application{
+  border:1px solid #e0eae3;
+  padding:15px;border-radius:10px;margin-top:12px;
+  line-height:1.8;
 }
-
-.hero p {
-  line-height: 1.9;
-  max-width: 600px;
-  margin: auto;
-}
-
-.btn {
-  display: inline-block;
-  background: #d5f5df;
-  color: #075b40;
-  padding: 13px 25px;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: bold;
-  margin-top: 25px;
-}
-
-.container {
-  max-width: 1100px;
-  margin: 40px auto;
-  padding: 0 18px;
-}
-
-.section-title {
-  text-align: center;
-  margin-bottom: 25px;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 18px;
-}
-
-.card {
-  background: white;
-  padding: 25px;
-  border-radius: 15px;
-  box-shadow: 0 5px 20px #00000008;
-  border: 1px solid #e6eee9;
-}
-
-.card h3 {
-  font-size: 15px;
-  color: #63776d;
-  margin-bottom: 12px;
-}
-
-.amount {
-  font-size: 27px;
-  font-weight: bold;
-  color: #08734d;
-}
-
-.actions {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 15px;
-  margin-top: 30px;
-}
-
-.action {
-  background: white;
-  text-align: center;
-  padding: 25px 10px;
-  border-radius: 13px;
-  text-decoration: none;
-  color: #075b40;
-  font-weight: bold;
-  border: 1px solid #e6eee9;
-}
-
-.action span {
-  display: block;
-  font-size: 28px;
-  margin-bottom: 12px;
-}
-
-.notice {
-  background: #e7f4ec;
-  padding: 20px;
-  border-radius: 12px;
-  margin-top: 30px;
-  line-height: 1.9;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  background: #064e3b;
-  color: white;
-  margin-top: 50px;
-  font-size: 13px;
-}
-
-@media(max-width:600px) {
-  .hero h1 { font-size: 29px; }
-  .cards { grid-template-columns: 1fr; }
-  nav { width: 100%; }
-  nav a { margin-right: 12px; margin-left: 0; }
+footer{text-align:center;background:#064e3b;color:white;padding:22px;margin-top:40px}
+@media(max-width:550px){
+ .grid{grid-template-columns:1fr}
+ header{padding:16px}
+ .logo{font-size:19px}
 }
 </style>
 </head>
@@ -163,93 +70,370 @@ footer {
 
 <header>
   <div class="logo">QARD HASAN</div>
-  <nav>
-    <a href="#">হোম</a>
-    <a href="#">ঋণ আবেদন</a>
-    <a href="#">লগইন</a>
-  </nav>
+  <button id="logoutBtn" class="logout hidden">লগআউট</button>
 </header>
-
-<section class="hero">
-  <h1>মানুষের পাশে মানুষ</h1>
-  <p>
-    সুদমুক্ত ঋণের মাধ্যমে মানুষের বিপদে
-    পাশে দাঁড়ানোর একটি মানবিক উদ্যোগ।
-    স্বচ্ছতা, বিশ্বাস ও সহযোগিতাই আমাদের লক্ষ্য।
-  </p>
-  <a href="#services" class="btn">আমাদের কার্যক্রম দেখুন</a>
-</section>
 
 <div class="container">
 
-  <div class="section-title">
-    <h2>তহবিলের বর্তমান অবস্থা</h2>
-    <p>সর্বশেষ হিসাব</p>
+<!-- AUTH -->
+<section id="authSection">
+
+  <div class="card">
+    <h2>স্বাগতম</h2>
+    <p>সুদমুক্ত সহযোগিতার একটি মানবিক উদ্যোগ।</p>
   </div>
 
-  <div class="cards">
-    <div class="card">
-      <h3>মোট তহবিল</h3>
-      <div class="amount">৳ ০</div>
+  <div class="card">
+    <h3 id="authTitle">নতুন অ্যাকাউন্ট তৈরি করুন</h3>
+
+    <div id="nameField">
+      <label>আপনার নাম</label>
+      <input id="name" placeholder="সম্পূর্ণ নাম">
     </div>
 
-    <div class="card">
-      <h3>ঋণ বিতরণ</h3>
-      <div class="amount">৳ ০</div>
-    </div>
+    <label>ইমেইল</label>
+    <input id="email" type="email" placeholder="আপনার ইমেইল">
 
-    <div class="card">
-      <h3>ফেরত এসেছে</h3>
-      <div class="amount">৳ ০</div>
-    </div>
+    <label>পাসওয়ার্ড</label>
+    <input id="password" type="password" placeholder="কমপক্ষে ৬ অক্ষর">
 
-    <div class="card">
-      <h3>অবশিষ্ট ব্যালেন্স</h3>
-      <div class="amount">৳ ০</div>
-    </div>
-  </div>
+    <button id="authBtn" class="primary" style="width:100%">
+      রেজিস্ট্রেশন করুন
+    </button>
 
-  <div class="section-title" id="services" style="margin-top:45px">
-    <h2>আমাদের সেবা</h2>
-  </div>
-
-  <div class="actions">
-    <a class="action" href="#">
-      <span>🤝</span>
-      ঋণের আবেদন
-    </a>
-
-    <a class="action" href="#">
-      <span>💳</span>
-      ঋণ পরিশোধ
-    </a>
-
-    <a class="action" href="#">
-      <span>📋</span>
-      আবেদনের অবস্থা
-    </a>
-
-    <a class="action" href="#">
-      <span>👤</span>
-      আমার অ্যাকাউন্ট
-    </a>
-  </div>
-
-  <div class="notice">
-    <h3>আমাদের অঙ্গীকার</h3>
-    <p>
-      কোনো সুদ নয়, কোনো বাধ্যতামূলক অতিরিক্ত অর্থ নয়।
-      স্বচ্ছ হিসাব এবং মানবিক সহযোগিতার মাধ্যমে
-      একটি সুন্দর সমাজ গড়ে তোলাই আমাদের লক্ষ্য।
+    <p style="margin-top:18px;text-align:center">
+      <span id="switchText">আগে অ্যাকাউন্ট আছে?</span>
+      <button id="switchBtn" class="secondary">লগইন</button>
     </p>
+
+    <div id="authMessage" class="message hidden"></div>
   </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="hidden">
+
+  <div class="card">
+    <h2>আসসালামু আলাইকুম!</h2>
+    <p>স্বাগতম, <strong id="userName">সদস্য</strong></p>
+    <p id="userEmail" style="margin-top:8px;color:#66776c"></p>
+  </div>
+
+  <div class="grid">
+    <div class="stat">
+      উপলব্ধ তহবিল
+      <strong>৳ ০</strong>
+    </div>
+    <div class="stat">
+      আপনার মোট ঋণ
+      <strong>৳ ০</strong>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <h2>ঋণের আবেদন</h2>
+
+    <label>কত টাকা প্রয়োজন?</label>
+    <input id="loanAmount" type="number"
+      min="1" max="1000000" placeholder="যেমন: ১০০০০">
+
+    <label>ঋণ নেওয়ার কারণ</label>
+    <textarea id="loanReason" rows="4"
+      maxlength="1000" placeholder="কেন ঋণ প্রয়োজন লিখুন"></textarea>
+
+    <label>পরিশোধের পদ্ধতি</label>
+    <select id="repaymentType">
+      <option value="monthly">মাসিক কিস্তিতে পরিশোধ</option>
+      <option value="flexible">নিজের সামর্থ্য অনুযায়ী পরিশোধ</option>
+    </select>
+
+    <div id="installmentField">
+      <label>কত মাসে পরিশোধ করবেন?</label>
+      <select id="months">
+        <option value="3">৩ মাস</option>
+        <option value="6">৬ মাস</option>
+        <option value="9">৯ মাস</option>
+        <option value="12">১২ মাস</option>
+      </select>
+    </div>
+
+    <div id="installmentPreview" class="message">
+      আনুমানিক মাসিক কিস্তি: ৳ ০
+    </div>
+
+    <button id="applyBtn" class="primary" style="width:100%">
+      আবেদন জমা দিন
+    </button>
+
+    <div id="loanMessage" class="message hidden"></div>
+  </div>
+
+  <div class="card">
+    <h2>আমার আবেদনের ইতিহাস</h2>
+    <div id="applicationList">লোড হচ্ছে...</div>
+  </div>
+
+</section>
 
 </div>
 
 <footer>
-  <p>© 2026 QARD HASAN</p>
+  <h3>QARD HASAN</h3>
   <p>সুদমুক্ত সহযোগিতা • মানবিক উদ্যোগ</p>
+  <p style="margin-top:8px">© 2026 QARD HASAN</p>
 </footer>
 
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  query,
+  where,
+  onSnapshot,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDiskw5rGyp47kB5oI0j-J3Xc0Utf6SGZU",
+  authDomain: "qard-d5e07.firebaseapp.com",
+  projectId: "qard-d5e07",
+  storageBucket: "qard-d5e07.firebasestorage.app",
+  messagingSenderId: "984765826865",
+  appId: "1:984765826865:web:a18b6aa05dff378d1b1210"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const $ = id => document.getElementById(id);
+
+let registerMode = true;
+let currentUser = null;
+let stopListening = null;
+
+function message(id,text){
+  $(id).textContent=text;
+  $(id).classList.remove("hidden");
+}
+
+function hide(id){
+  $(id).classList.add("hidden");
+}
+
+$("switchBtn").onclick=()=>{
+  registerMode=!registerMode;
+
+  $("authTitle").textContent=registerMode
+    ?"নতুন অ্যাকাউন্ট তৈরি করুন":"লগইন করুন";
+
+  $("authBtn").textContent=registerMode
+    ?"রেজিস্ট্রেশন করুন":"লগইন";
+
+  $("switchText").textContent=registerMode
+    ?"আগে অ্যাকাউন্ট আছে?":"নতুন অ্যাকাউন্ট প্রয়োজন?";
+
+  $("switchBtn").textContent=registerMode
+    ?"লগইন":"রেজিস্ট্রেশন";
+
+  $("nameField").classList.toggle("hidden",!registerMode);
+  hide("authMessage");
+};
+
+$("authBtn").onclick=async()=>{
+  const email=$("email").value.trim();
+  const password=$("password").value;
+  const name=$("name").value.trim();
+
+  if(!email || !password || (registerMode && !name)){
+    message("authMessage","সব তথ্য পূরণ করুন।");
+    return;
+  }
+
+  if(password.length<6){
+    message("authMessage","পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।");
+    return;
+  }
+
+  $("authBtn").disabled=true;
+
+  try{
+    if(registerMode){
+      await createUserWithEmailAndPassword(auth,email,password);
+    }else{
+      await signInWithEmailAndPassword(auth,email,password);
+    }
+  }catch(error){
+    message("authMessage",friendlyError(error.code));
+  }finally{
+    $("authBtn").disabled=false;
+  }
+};
+
+function friendlyError(code){
+  const errors={
+    "auth/email-already-in-use":"এই ইমেইলে আগে থেকেই অ্যাকাউন্ট আছে।",
+    "auth/invalid-email":"সঠিক ইমেইল লিখুন।",
+    "auth/weak-password":"আরও শক্তিশালী পাসওয়ার্ড দিন।",
+    "auth/invalid-credential":"ইমেইল অথবা পাসওয়ার্ড সঠিক নয়।",
+    "auth/network-request-failed":"ইন্টারনেট সংযোগ পরীক্ষা করুন।"
+  };
+  return errors[code]||"সমস্যা হয়েছে: "+code;
+}
+
+onAuthStateChanged(auth,user=>{
+  currentUser=user;
+
+  $("authSection").classList.toggle("hidden",!!user);
+  $("dashboard").classList.toggle("hidden",!user);
+  $("logoutBtn").classList.toggle("hidden",!user);
+
+  if(user){
+    $("userEmail").textContent=user.email||"";
+    $("userName").textContent=user.displayName||"সদস্য";
+    loadApplications(user);
+  }else{
+    if(stopListening)stopListening();
+    $("applicationList").textContent="লগইন করে আবেদন দেখুন।";
+  }
+});
+
+$("logoutBtn").onclick=()=>signOut(auth);
+
+$("repaymentType").onchange=()=>{
+  const monthly=$("repaymentType").value==="monthly";
+  $("installmentField").classList.toggle("hidden",!monthly);
+  updatePreview();
+};
+
+$("loanAmount").oninput=updatePreview;
+$("months").onchange=updatePreview;
+
+function updatePreview(){
+  const amount=Number($("loanAmount").value)||0;
+  const months=Number($("months").value)||1;
+
+  $("installmentPreview").textContent=
+    $("repaymentType").value==="monthly"
+    ?"আনুমানিক মাসিক কিস্তি: ৳ "+Math.ceil(amount/months).toLocaleString("bn-BD")
+    :"আপনার সামর্থ্য অনুযায়ী পরিশোধ করবেন।";
+}
+
+$("applyBtn").onclick=async()=>{
+  if(!currentUser){
+    message("loanMessage","প্রথমে লগইন করুন।");
+    return;
+  }
+
+  const amount=Number($("loanAmount").value);
+  const reason=$("loanReason").value.trim();
+  const type=$("repaymentType").value;
+  const months=Number($("months").value);
+
+  if(!Number.isSafeInteger(amount)||amount<=0||amount>1000000){
+    message("loanMessage","১ থেকে ১০,০০,০০০ টাকার মধ্যে পূর্ণ সংখ্যা লিখুন।");
+    return;
+  }
+
+  if(reason.length<5){
+    message("loanMessage","ঋণের কারণ বিস্তারিত লিখুন।");
+    return;
+  }
+
+  $("applyBtn").disabled=true;
+
+  try{
+    await addDoc(collection(db,"loanApplications"),{
+      uid:currentUser.uid,
+      email:currentUser.email,
+      amount:amount,
+      reason:reason,
+      repaymentType:type,
+      months:type==="monthly"?months:null,
+      status:"pending",
+      createdAt:serverTimestamp()
+    });
+
+    message("loanMessage",
+      "আপনার আবেদন সফলভাবে জমা হয়েছে। এটি এখন যাচাইয়ের অপেক্ষায় আছে।");
+
+    $("loanAmount").value="";
+    $("loanReason").value="";
+    updatePreview();
+
+  }catch(error){
+    message("loanMessage","আবেদন জমা হয়নি: "+error.message);
+  }finally{
+    $("applyBtn").disabled=false;
+  }
+};
+
+function loadApplications(user){
+  if(stopListening)stopListening();
+
+  const q=query(
+    collection(db,"loanApplications"),
+    where("uid","==",user.uid)
+  );
+
+  stopListening=onSnapshot(q,snapshot=>{
+    $("applicationList").innerHTML="";
+
+    if(snapshot.empty){
+      $("applicationList").textContent="এখনো কোনো আবেদন করেননি।";
+      return;
+    }
+
+    const docs=snapshot.docs.slice().sort((a,b)=>{
+      const ta=a.data().createdAt?.toMillis?.()||0;
+      const tb=b.data().createdAt?.toMillis?.()||0;
+      return tb-ta;
+    });
+
+    docs.forEach(doc=>{
+      const d=doc.data();
+      const box=document.createElement("div");
+      box.className="application";
+
+      const title=document.createElement("strong");
+      title.textContent="আবেদন: "+doc.id;
+
+      const amount=document.createElement("p");
+      amount.textContent="পরিমাণ: ৳ "+Number(d.amount).toLocaleString("bn-BD");
+
+      const type=document.createElement("p");
+      type.textContent="পরিশোধ: "+
+        (d.repaymentType==="monthly"
+          ?"মাসিক কিস্তি ("+d.months+" মাস)"
+          :"নিজের সামর্থ্য অনুযায়ী");
+
+      const status=document.createElement("p");
+      status.textContent="অবস্থা: "+
+        (d.status==="pending"?"যাচাইয়ের অপেক্ষায়":
+         d.status==="approved"?"অনুমোদিত":
+         d.status==="rejected"?"অনুমোদিত হয়নি":d.status);
+
+      box.append(title,amount,type,status);
+      $("applicationList").appendChild(box);
+    });
+  },error=>{
+    $("applicationList").textContent="আবেদন লোড হয়নি: "+error.message;
+  });
+}
+
+</script>
 </body>
 </html>
