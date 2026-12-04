@@ -246,9 +246,20 @@ onAuthStateChanged(auth,user=>{
   $("userEmail").textContent=user.email||"";
   $("userName").textContent=user.displayName||"সদস্য";
   loadApplications(user);
-  callApi("/me").then(r=>{
-   if(r&&r.ok){$("userEmail").textContent=(user.email||"")+" • সার্ভার সংযুক্ত ✓"}
-  }).catch(()=>{});
+
+
+   
+    callApi("/me").then(r=>{
+   if(r&&r.ok){
+    $("userEmail").textContent=(user.email||"")+" • সার্ভার সংযুক্ত ✓";
+   }else{
+    $("userEmail").textContent=(user.email||"")+" • সার্ভার উত্তর: "+JSON.stringify(r);
+   }
+  }).catch(err=>{
+   $("userEmail").textContent=(user.email||"")+" • সার্ভার error: "+err.message;
+  });
+
+   
 
   if(user.uid===ADMIN_UID){
    loadAdminApplications();
