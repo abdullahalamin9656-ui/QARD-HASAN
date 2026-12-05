@@ -819,7 +819,7 @@ function loadAdminApplications(){
     actions2.className="actions";
     const disb=document.createElement("button");
     disb.className="primary";
-    disb.textContent="বিতরণ (টেস্ট মোড)";
+    disb.textContent="ঋণ বিতরণ করুন";
     disb.onclick=()=>disburseLoan(item.id,disb);
     actions2.appendChild(disb);
     box.appendChild(actions2);
@@ -856,7 +856,8 @@ async function disburseLoan(id,btn){
  if(!currentUser||currentUser.uid!==ADMIN_UID){
   message("adminMessage","Admin অনুমতি নেই।");return;
  }
- if(!confirm("এটি টেস্ট মোডে ঋণ বিতরণ হিসেবে রেকর্ড হবে। এগিয়ে যাবেন?"))return;
+ await ensureMode();
+ if(!confirm(appMode==="real"?"সতর্কতা: এটি বাস্তব ঋণ হিসেবে রেকর্ড হবে এবং পরে মোছা যাবে না। নিশ্চিত?":"এটি টেস্ট মোডে ঋণ বিতরণ হিসেবে রেকর্ড হবে। এগিয়ে যাবেন?"))return;
  btn.disabled=true;
  try{
   const r=await callApi("/admin/disburse",{method:"POST",body:JSON.stringify({applicationId:id})});
@@ -1025,11 +1026,16 @@ async function decideRepayment(id,decision,vb,rb){
 
 // ---------- Admin: আর্থিক সারাংশ, তহবিল, লেনদেন ----------
 const bnN=n=>Number(n||0).toLocaleString("bn-BD");
+let appMode=null;
+async function ensureMode(){
+ if(!appMode)await loadAdminSummary();
+}
 async function loadAdminSummary(){
  const box=$("adminSummary");
  try{
   const r=await callApi("/admin/summary");
   if(!r||!r.ok){box.textContent="সারাংশ লোড হয়নি।";return}
+  appMode=r.mode;
   $("modeBadge").textContent=r.mode==="test"?"(টেস্ট মোড)":"(বাস্তব মোড)";
   box.innerHTML="";
   [
@@ -1062,7 +1068,8 @@ async function addFundAction(){
  if(!Number.isSafeInteger(amount)||amount<=0){
   message("adminMessage","সঠিক পরিমাণ (পূর্ণ সংখ্যা) লিখুন।");return;
  }
- if(!confirm("তহবিলে "+money(amount)+" যোগ হবে। নিশ্চিত?"))return;
+ await ensureMode();
+ if(!confirm(appMode==="real"?"সতর্কতা: বাস্তব তহবিলে "+money(amount)+" যোগ হবে এবং পরে মোছা যাবে না। নিশ্চিত?":"টেস্ট তহবিলে "+money(amount)+" যোগ হবে। নিশ্চিত?"))return;
  const btn=$("addFundBtn");
  btn.disabled=true;
  try{
