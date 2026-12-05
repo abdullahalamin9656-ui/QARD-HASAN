@@ -458,6 +458,9 @@ body:has(#adminPanel:not(.hidden)) .adm{display:flex}
     <input id="fundAmount" type="number" min="1" placeholder="পরিমাণ (টাকা)">
     <input id="fundNote" maxlength="200" placeholder="নোট (ঐচ্ছিক)">
     <button class="primary" id="addFundBtn" style="width:100%">তহবিলে যোগ করুন</button>
+    <h3 style="margin-top:20px">ব্যাকআপ</h3>
+    <div class="message">সব সদস্য, ঋণ, লেনদেন, তহবিল ও audit log-এর একটি ফাইল ফোনে ডাউনলোড হবে। ফাইলটি নিরাপদ জায়গায় রাখুন, কারণ এতে সদস্যদের তথ্য আছে।</div>
+    <button class="ghost" id="backupBtn" style="width:100%">ব্যাকআপ ডাউনলোড করুন</button>
   </div>
 
   <div class="two" style="margin-top:20px">
@@ -1021,6 +1024,7 @@ async function decideRepayment(id,decision,vb,rb){
 }
 
 // ---------- Admin: আর্থিক সারাংশ, তহবিল, লেনদেন ----------
+const bnN=n=>Number(n||0).toLocaleString("bn-BD");
 async function loadAdminSummary(){
  const box=$("adminSummary");
  try{
@@ -1034,9 +1038,9 @@ async function loadAdminSummary(){
    ["মোট বিতরণ",money(r.disbursed)],
    ["মোট আদায়",money(r.recovered)],
    ["বাকি ঋণ",money(r.outstanding)],
-   ["চলমান ঋণ",String(r.loansActive)],
-   ["পরিশোধিত ঋণ",String(r.loansClosed)],
-   ["সদস্য (লগইন করেছে)",String(r.members)]
+   ["চলমান ঋণ",bnN(r.loansActive)],
+   ["পরিশোধিত ঋণ",bnN(r.loansClosed)],
+   ["সদস্য (লগইন করেছে)",bnN(r.members)]
   ].forEach(([label,value])=>{
    const d=document.createElement("div");
    d.className="stat";
@@ -1076,6 +1080,35 @@ async function addFundAction(){
  btn.disabled=false;
 }
 $("addFundBtn").onclick=addFundAction;
+
+async function downloadBackup(){
+ if(!currentUser||currentUser.uid!==ADMIN_UID){
+  message("adminMessage","Admin অনুমতি নেই।");return;
+ }
+ const btn=$("backupBtn");
+ btn.disabled=true;
+ try{
+  const r=await callApi("/admin/backup");
+  if(!r||!r.ok){
+   message("adminMessage","ব্যাকআপ হয়নি: "+((r&&r.error)||"অজানা সমস্যা"));
+  }else{
+   const blob=new Blob([JSON.stringify(r,null,2)],{type:"application/json"});
+   const a=document.createElement("a");
+   a.href=URL.createObjectURL(blob);
+   a.download="qard-hasan-backup-"+r.exportedAt.slice(0,10)+".json";
+   document.body.appendChild(a);
+   a.click();
+   a.remove();
+   setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+   message("adminMessage","ব্যাকআপ ফাইল ডাউনলোড হয়েছে।");
+   loadAdminTransactions();
+  }
+ }catch(e){
+  message("adminMessage","সার্ভার error: "+e.message);
+ }
+ btn.disabled=false;
+}
+$("backupBtn").onclick=downloadBackup;
 
 async function loadAdminTransactions(){
  const list=$("adminTxList");
