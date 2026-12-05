@@ -161,7 +161,7 @@ const db=getFirestore(app);
 
 const ADMIN_UID="t1WyPX0SZWerYUya8DSMKqyLXfI2";
 const $=id=>document.getElementById(id);
-const API="https://qard-hasan-api.alaminabdullah339.workers.dev";
+const API="https://qard-hasan-core.alaminabdullah339.workers.dev";
 async function callApi(path,options={}){
  const token=await auth.currentUser.getIdToken();
  const res=await fetch(API+path,{
