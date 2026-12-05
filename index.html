@@ -411,6 +411,17 @@ function loadAdminApplications(){
     box.appendChild(actions);
    }
 
+   if(d.status==="approved"){
+    const actions2=document.createElement("div");
+    actions2.className="actions";
+    const disb=document.createElement("button");
+    disb.className="primary";
+    disb.textContent="বিতরণ (টেস্ট মোড)";
+    disb.onclick=()=>disburseLoan(item.id,disb);
+    actions2.appendChild(disb);
+    box.appendChild(actions2);
+   }
+
    $("adminApplicationList").appendChild(box);
   });
  },error=>{
@@ -434,6 +445,27 @@ async function changeStatus(id,status,approve,reject){
   message("adminMessage","পরিবর্তন করা যায়নি: "+error.message);
   approve.disabled=false;
   reject.disabled=false;
+ }
+}
+
+// Admin: ঋণ বিতরণ রেকর্ড (সার্ভার যাচাই করে; এখন টেস্ট মোড)
+async function disburseLoan(id,btn){
+ if(!currentUser||currentUser.uid!==ADMIN_UID){
+  message("adminMessage","Admin অনুমতি নেই।");return;
+ }
+ if(!confirm("এটি টেস্ট মোডে ঋণ বিতরণ হিসেবে রেকর্ড হবে। এগিয়ে যাবেন?"))return;
+ btn.disabled=true;
+ try{
+  const r=await callApi("/admin/disburse",{method:"POST",body:JSON.stringify({applicationId:id})});
+  if(r&&r.ok){
+   message("adminMessage","বিতরণ রেকর্ড হয়েছে"+(r.test?" (টেস্ট)":"")+"। ঋণ ID: "+r.loanId);
+  }else{
+   message("adminMessage","বিতরণ হয়নি: "+((r&&r.error)||"অজানা সমস্যা"));
+   btn.disabled=false;
+  }
+ }catch(e){
+  message("adminMessage","সার্ভার error: "+e.message);
+  btn.disabled=false;
  }
 }
 </script>
