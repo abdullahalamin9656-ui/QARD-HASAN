@@ -78,10 +78,17 @@ footer{text-align:center;background:#064e3b;color:white;padding:22px;margin-top:
 
   <div class="grid">
     <div class="stat">উপলব্ধ তহবিল<strong>৳ ০</strong></div>
-    <div class="stat">আপনার মোট ঋণ<strong>৳ ০</strong></div>
+    <div class="stat">আপনার বাকি ঋণ<strong id="statRemaining">৳ ০</strong></div>
   </div>
 
   <div class="card" style="margin-top:20px">
+    <h2>আমার ঋণ ও পরিশোধ</h2>
+    <div class="message">ঋণ ফেরত দেওয়ার পর এখানে পরিমাণ ও রেফারেন্স জানান। Admin যাচাই করলে বাকি ঋণ কমবে। কোনো সুদ বা অতিরিক্ত চার্জ নেই।</div>
+    <div id="repayMessage" class="message hidden"></div>
+    <div id="loanList">লোড হচ্ছে...</div>
+  </div>
+
+  <div class="card">
     <h2>ঋণের আবেদন</h2>
     <label>কত টাকা প্রয়োজন?</label>
     <input id="loanAmount" type="number" min="1" max="1000000" placeholder="যেমন: ১০০০০">
@@ -121,6 +128,8 @@ footer{text-align:center;background:#064e3b;color:white;padding:22px;margin-top:
     <h3>সকল আবেদন</h3>
     <div id="adminMessage" class="message hidden"></div>
     <div id="adminApplicationList">আবেদন লোড হচ্ছে...</div>
+    <h3 style="margin-top:24px">অপেক্ষমাণ ফেরত</h3>
+    <div id="adminRepaymentList">লোড হচ্ছে...</div>
   </div>
 </section>
 
@@ -247,6 +256,7 @@ onAuthStateChanged(auth,user=>{
   $("userEmail").textContent=user.email||"";
   $("userName").textContent=user.displayName||"সদস্য";
   loadApplications(user);
+  loadMyLoans();
 
 
    
@@ -264,6 +274,7 @@ onAuthStateChanged(auth,user=>{
 
   if(user.uid===ADMIN_UID){
    loadAdminApplications();
+   loadAdminRepayments();
   }
  }else{
   $("applicationList").textContent="লগইন করে আবেদন দেখুন।";
@@ -467,6 +478,155 @@ async function disburseLoan(id,btn){
   message("adminMessage","সার্ভার error: "+e.message);
   btn.disabled=false;
  }
+}
+
+// ---------- ঋণ ও ফেরত (সদস্য) ----------
+function money(n){return "৳ "+Number(n||0).toLocaleString("bn-BD")}
+function repayStatusText(s){
+ return s==="pending"?"যাচাইয়ের অপেক্ষায়":
+ s==="verified"?"যাচাই হয়েছে":
+ s==="rejected"?"বাতিল":s;
+}
+
+async function loadMyLoans(){
+ const list=$("loanList");
+ try{
+  const r=await callApi("/my/loans");
+  list.innerHTML="";
+  if(!r||!r.ok){list.textContent="ঋণের তথ্য লোড হয়নি।";return}
+  let totalRemaining=0;
+  if(r.loans.length===0){list.textContent="এখনো কোনো ঋণ বিতরণ হয়নি।"}
+  r.loans.forEach(loan=>{
+   if(loan.status==="active")totalRemaining+=loan.remaining;
+   const box=document.createElement("div");
+   box.className="application";
+   const lines=[
+    "ঋণ ID: "+loan.id+(loan.test?" (টেস্ট)":""),
+    "মোট ঋণ: "+money(loan.principal),
+    "এ পর্যন্ত ফেরত: "+money(loan.repaid),
+    "বাকি ঋণ: "+money(loan.remaining),
+    "অবস্থা: "+(loan.status==="active"?"চলমান":"পরিশোধিত")
+   ];
+   if(loan.repaymentType==="monthly"){
+    lines.push("মাসিক কিস্তি: "+money(loan.monthlyInstallment)+" ("+loan.months+" মাস)");
+    if(loan.nextDue)lines.push("পরবর্তী কিস্তির তারিখ: "+loan.nextDue);
+   }else{
+    lines.push("পরিশোধ: নিজের সামর্থ্য অনুযায়ী");
+   }
+   lines.forEach(line=>{
+    const p=document.createElement("p");p.textContent=line;box.appendChild(p);
+   });
+
+   const hist=r.repayments.filter(x=>x.loan_id===loan.id);
+   if(hist.length){
+    const h=document.createElement("p");
+    h.textContent="ফেরতের ইতিহাস:";
+    h.style.fontWeight="bold";
+    box.appendChild(h);
+    hist.forEach(x=>{
+     const p=document.createElement("p");
+     p.textContent=String(x.submitted_at).slice(0,10)+" • "+money(x.amount)+" • "+repayStatusText(x.status);
+     box.appendChild(p);
+    });
+   }
+
+   if(loan.status==="active"){
+    const amt=document.createElement("input");
+    amt.type="number";amt.min="1";
+    amt.placeholder="ফেরতের পরিমাণ (টাকা)";
+    const ref=document.createElement("input");
+    ref.maxLength=100;
+    ref.placeholder="রেফারেন্স (যেমন: লেনদেন নম্বর, ঐচ্ছিক)";
+    const btn=document.createElement("button");
+    btn.className="primary";btn.style.width="100%";
+    btn.textContent="ফেরতের আবেদন পাঠান";
+    btn.onclick=()=>submitRepay(loan.id,amt,ref,btn);
+    box.append(amt,ref,btn);
+   }
+   list.appendChild(box);
+  });
+  $("statRemaining").textContent=money(totalRemaining);
+ }catch(e){
+  list.textContent="সার্ভার error: "+e.message;
+ }
+}
+
+async function submitRepay(loanId,amt,ref,btn){
+ const amount=Number(amt.value);
+ if(!Number.isSafeInteger(amount)||amount<=0){
+  message("repayMessage","সঠিক পরিমাণ (পূর্ণ সংখ্যা) লিখুন।");return;
+ }
+ btn.disabled=true;
+ try{
+  const r=await callApi("/repayments",{method:"POST",body:JSON.stringify({loanId,amount,reference:ref.value.trim()})});
+  if(r&&r.ok){
+   message("repayMessage","ফেরতের আবেদন জমা হয়েছে। Admin যাচাই করলে বাকি ঋণ কমবে।");
+   await loadMyLoans();
+  }else{
+   message("repayMessage","জমা হয়নি: "+((r&&r.error)||"অজানা সমস্যা"));
+   btn.disabled=false;
+  }
+ }catch(e){
+  message("repayMessage","সার্ভার error: "+e.message);
+  btn.disabled=false;
+ }
+}
+
+// ---------- ফেরত যাচাই (Admin) ----------
+async function loadAdminRepayments(){
+ const list=$("adminRepaymentList");
+ try{
+  const r=await callApi("/admin/repayments");
+  list.innerHTML="";
+  if(!r||!r.ok){list.textContent="অপেক্ষমাণ ফেরত লোড হয়নি।";return}
+  if(r.repayments.length===0){list.textContent="অপেক্ষমাণ কোনো ফেরত নেই।";return}
+  r.repayments.forEach(x=>{
+   const box=document.createElement("div");
+   box.className="application";
+   [
+    "ফেরত ID: "+x.id,
+    "ঋণ ID: "+x.loan_id,
+    "সদস্য UID: "+x.uid,
+    "পরিমাণ: "+money(x.amount)+(x.is_test===1?" (টেস্ট)":""),
+    "রেফারেন্স: "+(x.reference||"নেই"),
+    "তারিখ: "+String(x.submitted_at).slice(0,10)
+   ].forEach(line=>{
+    const p=document.createElement("p");p.textContent=line;box.appendChild(p);
+   });
+   const actions=document.createElement("div");
+   actions.className="actions";
+   const vb=document.createElement("button");
+   vb.className="primary";vb.textContent="যাচাই করুন";
+   const rb=document.createElement("button");
+   rb.className="danger";rb.textContent="বাতিল";
+   vb.onclick=()=>decideRepayment(x.id,"verify",vb,rb);
+   rb.onclick=()=>decideRepayment(x.id,"reject",vb,rb);
+   actions.append(vb,rb);
+   box.appendChild(actions);
+   list.appendChild(box);
+  });
+ }catch(e){
+  list.textContent="সার্ভার error: "+e.message;
+ }
+}
+
+async function decideRepayment(id,decision,vb,rb){
+ if(!currentUser||currentUser.uid!==ADMIN_UID){
+  message("adminMessage","Admin অনুমতি নেই।");return;
+ }
+ if(!confirm(decision==="verify"?"টাকা পেয়েছেন বলে নিশ্চিত? যাচাই করলে বাকি ঋণ কমবে।":"এই ফেরতের আবেদন বাতিল করবেন?"))return;
+ vb.disabled=true;rb.disabled=true;
+ try{
+  const r=await callApi("/admin/repayments/verify",{method:"POST",body:JSON.stringify({repaymentId:id,decision})});
+  if(r&&r.ok){
+   message("adminMessage",decision==="verify"?"ফেরত যাচাই হয়েছে, লেনদেন রেকর্ড হয়েছে।":"ফেরতের আবেদন বাতিল হয়েছে।");
+  }else{
+   message("adminMessage","সম্পন্ন হয়নি: "+((r&&r.error)||"অজানা সমস্যা"));
+  }
+ }catch(e){
+  message("adminMessage","সার্ভার error: "+e.message);
+ }
+ await loadAdminRepayments();
 }
 </script>
 </body>
