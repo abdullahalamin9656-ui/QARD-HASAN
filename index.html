@@ -1,103 +1,416 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>QARD HASAN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+:root{--warn:#F4C542;--red:#EF4444;--bg:#050B08;--bg2:#0B1510;--card:#101C15;--g:#16C94A;--g2:#39F56A;--tx:#fff;--mu:#A7B5AA;--bd:rgba(57,245,106,.2);--r:6px;--f:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f3f7f4;color:#173b2c}
-header{background:#075b40;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{font-size:22px;font-weight:bold}
-button{border:0;padding:12px 18px;border-radius:8px;cursor:pointer;font-weight:bold}
-.primary{background:#08764f;color:white}
-.secondary{background:#e5f2e9;color:#075b40}
-.danger{background:#b42318;color:white}
-.logout{background:white;color:#075b40}
-.container{max-width:950px;margin:30px auto;padding:0 16px}
-.card{background:white;padding:22px;border-radius:14px;margin-bottom:18px;box-shadow:0 4px 18px #00000008}
-h2{margin-bottom:18px}h3{margin-bottom:12px}
-input,select,textarea{width:100%;padding:13px;border:1px solid #d5e2d9;border-radius:8px;margin:8px 0 15px;font-size:15px;background:white}
-label{font-weight:bold;font-size:14px}
-button:disabled{opacity:.5;cursor:not-allowed}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.stat{background:#eaf5ed;padding:18px;border-radius:12px}
-.stat strong{display:block;font-size:23px;margin-top:8px;color:#08764f}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{font-family:var(--f);background:var(--bg);color:var(--tx);line-height:1.7;font-size:16px}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{line-height:1.3}
+:focus-visible{outline:2px solid var(--g2);outline-offset:2px}
 .hidden{display:none!important}
-.message{margin:12px 0;padding:12px;border-radius:8px;background:#edf5ef;line-height:1.6}
-.application{border:1px solid #e0eae3;padding:15px;border-radius:10px;margin-top:12px;line-height:1.8;overflow-wrap:anywhere}
-.admin{border:2px solid #e5c65b}
-.admin h2{color:#765600}
+body:has(#authSection.hidden) .guest{display:none!important}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.mu{color:var(--mu)}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(5,11,8,.97);border-bottom:1px solid var(--bd)}
+.bar{max-width:1160px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px}
+.logo b{display:block;font-size:21px;line-height:1.15}
+.logo small{color:var(--mu);font-size:11px;letter-spacing:.14em}
+.mark{width:34px;height:34px;color:var(--g2)}
+nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+nav a{color:var(--mu);padding:6px 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+nav a:hover{color:var(--tx);border-color:var(--g)}
+.acts{display:flex;gap:8px;align-items:center;margin-left:auto}
+/* buttons */
+button,.btn{font:600 15px var(--f);border:1px solid transparent;border-radius:var(--r);padding:11px 20px;cursor:pointer;display:inline-block;text-align:center;transition:background .2s,border-color .2s,color .2s}
+.primary{background:var(--g);color:#04120A}
+.primary:hover{background:var(--g2)}
+.ghost,.secondary,.logout{background:transparent;color:var(--tx);border-color:var(--bd)}
+.ghost:hover,.secondary:hover,.logout:hover{border-color:var(--g2);color:var(--g2)}
+.danger{background:#B42318;color:#fff}
+.danger:hover{background:#D92D20}
+button:disabled{opacity:.5;cursor:not-allowed}
+.wide{width:100%}
+/* hero */
+.hero{background:linear-gradient(180deg,var(--bg2),var(--bg));border-bottom:1px solid var(--bd)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:56px}
+.hero h1{font-size:clamp(32px,5vw,54px)}
+.hero h1 span{display:block;color:var(--g2)}
+.hero p{color:var(--mu);font-size:18px;max-width:520px;margin:18px 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.visual{position:relative;border:1px solid var(--bd);border-radius:var(--r);background:var(--card);aspect-ratio:4/3.2;overflow:hidden}
+.visual svg,.visual img{position:absolute;inset:0;width:100%;height:100%}
+.visual svg{stroke:var(--g2);stroke-opacity:.45;fill:none;stroke-width:1.4}
+.visual img{object-fit:cover}
+/* sections */
+.sec{padding:72px 0}
+.alt{background:var(--bg2);border-block:1px solid var(--bd)}
+.sec h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:12px}
+.lead{color:var(--mu);max-width:620px;margin-bottom:36px}
+.g4,.g3,.g2{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:24px;margin-bottom:18px}
+.g4 .card,.g3 .card,.g2 .card{margin:0}
+.card h3{margin-bottom:6px;font-size:19px}
+.card p{color:var(--mu);font-size:15px}
+.ic{width:28px;height:28px;stroke:var(--g2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:22px;color:var(--mu);font-size:15px}
+.stat strong{display:block;font-size:30px;color:var(--g2);margin-bottom:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.card:hover.lift{border-color:var(--g)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+.step{position:relative;padding-top:26px;border-top:2px solid var(--bd)}
+.step::before{counter-increment:s;content:counter(s,bengali);position:absolute;top:-15px;left:0;width:28px;height:28px;border-radius:50%;background:var(--g);color:#04120A;font-weight:700;display:grid;place-items:center}
+.step h3{font-size:18px}.step p{color:var(--mu);font-size:15px}
+.why{display:flex;gap:12px;align-items:flex-start}
+.why .ic{flex:none;margin:2px 0 0;width:24px;height:24px}
+.why b{display:block}.why span{color:var(--mu);font-size:15px}
+details{border-bottom:1px solid var(--bd);padding:14px 0}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--mu);margin-top:8px}
+/* forms and app */
+label{display:block;font-weight:600;font-size:14px;margin-top:4px}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--bd);border-radius:var(--r);margin:8px 0 16px;font:15px var(--f);background:var(--bg);color:var(--tx)}
+input::placeholder,textarea::placeholder{color:#6F8076}
+input:focus,select:focus,textarea:focus{border-color:var(--g2);outline:0}
+select option{background:var(--bg)}
+.note{text-align:center;margin-top:16px;color:var(--mu)}
+.container{width:100%;max-width:1040px;margin:0 auto;padding:36px 20px 8px}
+.container h2{margin-bottom:14px;font-size:24px}
+.container h3{margin:6px 0 12px}
+.message{margin:12px 0;padding:12px 14px;border-radius:var(--r);background:var(--bg);border-left:3px solid var(--g);color:var(--mu);line-height:1.7}
+.application{border:1px solid var(--bd);background:var(--bg);padding:16px;border-radius:var(--r);margin-top:12px;overflow-wrap:anywhere}
+.application p:first-child{font-size:13px;color:var(--mu)}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .actions button{flex:1}
-footer{text-align:center;background:#064e3b;color:white;padding:22px;margin-top:40px}
-@media(max-width:550px){.grid{grid-template-columns:1fr}header{padding:16px}.logo{font-size:19px}}
+.admin{border-color:#C9A227}
+.admin h2{color:#E5C65B}
+/* footer */
+footer{background:var(--bg2);border-top:1px solid var(--bd);margin-top:56px;padding:48px 0 0;color:var(--mu);font-size:15px}
+.fg{display:grid;grid-template-columns:1.3fr 1fr 1.2fr;gap:32px;padding-bottom:36px}
+footer h3{color:var(--tx);font-size:17px;margin-bottom:12px}
+footer li{list-style:none;margin-bottom:6px}
+footer a:hover{color:var(--g2)}
+footer a{overflow-wrap:anywhere}
+.copy{border-top:1px solid var(--bd);padding:16px 0;text-align:center;font-size:14px}
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr)}
+body:has(#authSection:not(.hidden)) .shell{display:block}
+body:has(#authSection:not(.hidden)) .side{display:none}
+.side{align-self:start;background:#07110B;border-right:1px solid var(--bd);position:sticky;top:62px;height:calc(100vh - 62px);padding:20px 12px;display:flex;flex-direction:column;gap:4px;overflow-y:auto}
+.side a,.side button{display:flex;align-items:center;gap:12px;padding:11px 14px;border:0;border-radius:var(--r);background:none;color:var(--mu);font:500 15px var(--f);width:100%;text-align:left;transition:background .2s,color .2s}
+.side a:hover,.side button:hover{background:var(--card);color:var(--tx)}
+.side a.on{background:var(--g);color:#04120A;font-weight:600}
+.ni{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.side .tag{margin-top:auto;padding:16px 14px 0;border-top:1px solid var(--bd);color:var(--mu);font-size:13px}
+.burger{display:none;padding:8px 10px}
+.welcome{position:relative;overflow:hidden;padding:28px}
+.welcome img{position:absolute;right:0;top:0;height:100%;width:45%;object-fit:cover;opacity:.55;-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%);mask-image:linear-gradient(90deg,transparent,#000 60%)}
+.welcome>div{position:relative}
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+.two .card{margin:0}
+.loanrow{display:flex;align-items:center;gap:24px;margin:8px 0 20px}
+.ring{--p:0;width:132px;height:132px;flex:none;border-radius:50%;background:conic-gradient(var(--g2) calc(var(--p)*1%),#1B2C22 0);display:grid;place-items:center;position:relative}
+.ring::before{content:"";position:absolute;inset:12px;border-radius:50%;background:var(--card)}
+.ring b{position:relative;font-size:24px}
+.kv{list-style:none;flex:1}
+.kv li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--bd);color:var(--mu);font-size:15px}
+.kv strong{color:var(--tx)}
+.qa{display:grid;gap:10px}
+.container{display:flex;flex-direction:column}
+#adminPanel{order:-1;margin-bottom:28px}
+.adm{display:none;flex-direction:column;gap:4px;order:-1;margin-bottom:8px;padding-bottom:12px;border-bottom:1px solid var(--bd)}
+body:has(#adminPanel:not(.hidden)) .adm{display:flex}
+.adm .lbl{padding:0 14px;color:var(--mu);font-size:13px}
+.stat.w strong{color:var(--warn)}
+.stat.r strong{color:var(--red)}
+.pie{width:132px;height:132px;flex:none;border-radius:50%;position:relative;background:conic-gradient(var(--g2) 0 calc(var(--a,0)*1%),var(--warn) 0 calc((var(--a,0) + var(--p,0))*1%),var(--red) 0 100%)}
+.pie.empty{background:#1B2C22}
+.pie::before{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--card)}
+.dt{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.tools input,.tools select{flex:1;min-width:180px;margin:0 0 14px}
+.application.st-pending{border-left:3px solid var(--warn)}
+.application.st-approved{border-left:3px solid var(--g2)}
+.application.st-rejected{border-left:3px solid var(--red)}
+#adminApplicationList .application,#adminRepaymentList .application{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));column-gap:20px}
+#adminApplicationList .actions,#adminRepaymentList .actions{grid-column:1/-1}
+.authpage{padding:56px 0}
+.authgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.brandside{position:relative;overflow:hidden;padding:8px 0}
+.brandside .bgimg{position:absolute;right:0;top:0;width:60%;height:100%;object-fit:cover;opacity:.3;-webkit-mask-image:linear-gradient(90deg,transparent,#000);mask-image:linear-gradient(90deg,transparent,#000)}
+.brandside .inner{position:relative}
+.brandside h2{font-size:clamp(28px,4vw,44px);margin-bottom:14px}
+.brandside p{max-width:480px;margin-bottom:28px;font-size:17px}
+.ben{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:480px}
+.ben div{display:flex;align-items:center;gap:10px;padding:14px;border:1px solid var(--bd);border-radius:var(--r);background:var(--card);font-weight:600}
+.ben .ic{margin:0;flex:none;width:24px;height:24px}
+.authcard{padding:32px;margin:0}
+.abrand{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:22px}
+.abrand .mark{width:44px;height:44px;margin-bottom:6px}
+.abrand b{font-size:24px;line-height:1.2}
+.abrand small{color:var(--mu)}
+.authcard h3{font-size:20px;margin-bottom:12px}
+.pw{position:relative}
+.pw input{padding-right:84px}
+.eye{position:absolute;right:6px;top:16px;padding:6px 10px;font-size:13px;background:none;border:0;color:var(--g2)}
+#authMessage{border-left-color:var(--red);color:#FCA5A5}
+@media(max-width:900px){
+ .authgrid{grid-template-columns:1fr;gap:32px}
+ .authcard{order:-1}
+ .shell,body:has(#authSection:not(.hidden)) .shell{display:block}
+ body:has(#authSection.hidden) .burger{display:inline-block}
+ .side{display:flex;position:fixed;top:0;left:0;height:100vh;align-self:auto;width:260px;z-index:30;transform:translateX(-100%);transition:transform .25s}
+ body:has(#authSection:not(.hidden)) .side{display:none}
+ .side.open{transform:none}
+ .two{grid-template-columns:1fr}
+ .hero .wrap,.split{grid-template-columns:1fr}
+ .g4,.steps{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}
+ .fg{grid-template-columns:1fr 1fr}
+ nav{order:3;width:100%;margin:0;overflow-x:auto;white-space:nowrap;padding-bottom:4px}
+}
+@media(max-width:560px){
+ .g4,.g2,.fg{grid-template-columns:1fr}
+ .stat strong{font-size:24px}
+ .loanrow{flex-direction:column;align-items:flex-start}
+ .steps{grid-template-columns:1fr}
+ .step{border-top:0;border-left:2px solid var(--bd);padding:0 0 20px 28px}
+ .step::before{top:0;left:-15px}
+ .sec{padding:52px 0}
+ .acts button{padding:9px 12px;font-size:14px}
+ }
 </style>
 </head>
 <body>
-  
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-biz" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+<symbol id="i-edu" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M20 17v4H6.5A2.5 2.5 0 0 1 4 19.5"/></symbol>
+<symbol id="i-med" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 12 6a5.5 5.5 0 0 0-10 2.5c0 2.3 1.5 4 3 5.5l7 7z"/></symbol>
+<symbol id="i-emg" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+<symbol id="n-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></symbol>
+<symbol id="n-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+<symbol id="n-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></symbol>
+<symbol id="n-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></symbol>
+<symbol id="n-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></symbol>
+<symbol id="n-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+<symbol id="n-shield" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="n-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M22 21c0-3-1.7-5-4.5-5.7"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+</defs></svg>
 
-<header>
-  <div class="logo">QARD HASAN</div>
-  <button id="logoutBtn" class="logout hidden">লগআউট</button>
-</header>
-
-<div class="container">
+<header><div class="bar">
+  <button id="burger" class="ghost burger" aria-label="মেনু"><svg class="ni" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="logo" href="#top">
+    <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="14" height="14"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/></svg>
+    <span><b>করজে হাসানা</b><small>QARD HASAN</small></span>
+  </a>
+  <nav class="guest"><a href="#top">হোম</a><a href="#about">আমাদের সম্পর্কে</a><a href="#services">সেবাসমূহ</a><a href="#apply">আবেদন করুন</a><a href="#faq">প্রচলিত প্রশ্ন</a><a href="#contact">যোগাযোগ</a></nav>
+  <div class="acts">
+    <button class="primary guest" data-mode="login">লগইন</button>
+    <button class="ghost guest" data-mode="register">রেজিস্ট্রেশন</button>
+    <button id="logoutBtn" class="logout hidden">লগআউট</button>
+  </div>
+</div></header>
 
 <section id="authSection">
-  <div class="card">
-    <h2>স্বাগতম</h2>
-    <p>সুদমুক্ত সহযোগিতার একটি মানবিক উদ্যোগ।</p>
-  </div>
-  <div class="card">
-    <h3 id="authTitle">নতুন অ্যাকাউন্ট তৈরি করুন</h3>
-    <div id="nameField">
-      <label>আপনার নাম</label>
-      <input id="name" placeholder="সম্পূর্ণ নাম">
+  <div class="hero" id="top"><div class="wrap">
+    <div>
+      <h1><span>করজে হাসানা</span>সুদমুক্ত সমাজ গড়ার উদ্যোগ</h1>
+      <p>সহজ শর্তে, স্বচ্ছ প্রক্রিয়ায় এবং মানবিক সহযোগিতার মাধ্যমে মানুষের পাশে থাকার একটি উদ্যোগ।</p>
+      <div class="cta"><button class="primary" data-mode="login">লগইন করুন</button><button class="ghost" data-mode="register">রেজিস্ট্রেশন করুন</button></div>
+      <p class="mu" style="font-size:15px;margin:16px 0 0">লগইন করলে আপনার আবেদন, ঋণ ও পরিসংখ্যান দেখতে পাবেন।</p>
     </div>
-    <label>ইমেইল</label>
-    <input id="email" type="email" placeholder="আপনার ইমেইল">
-    <label>পাসওয়ার্ড</label>
-    <input id="password" type="password" placeholder="কমপক্ষে ৬ অক্ষর">
-    <button id="authBtn" class="primary" style="width:100%">রেজিস্ট্রেশন করুন</button>
-    <p style="margin-top:18px;text-align:center">
-      <span id="switchText">আগে অ্যাকাউন্ট আছে?</span>
-      <button id="switchBtn" class="secondary">লগইন</button>
-    </p>
-    <div id="authMessage" class="message hidden"></div>
-  </div>
+    <!-- মসজিদের ছবি: hero.jpg নামে index.html এর পাশে রাখলেই এখানে দেখাবে -->
+    <div class="visual"><svg viewBox="0 0 200 160" aria-hidden="true"><path d="M60 125V95a40 40 0 0 1 80 0v30z"/><path d="M100 55V40M96 40h8"/><rect x="28" y="62" width="10" height="63"/><rect x="162" y="62" width="10" height="63"/><path d="M28 62l5-12 5 12M162 62l5-12 5 12M20 125h160"/></svg><img src="hero.jpg" alt="মসজিদ" onerror="this.remove()"></div>
+  </div></div>
+
+  <div class="sec alt" style="padding:40px 0"><div class="wrap">
+    <div class="g4">
+      <div class="stat"><strong>সুদমুক্ত ঋণ</strong>একটি কল্যাণকর উদ্যোগ</div>
+      <div class="stat"><strong>সবার জন্য সুযোগ</strong>অর্থনৈতিক সহায়তা</div>
+      <div class="stat"><strong>স্বচ্ছতা ও আস্থা</strong>নির্ভরযোগ্য সেবা</div>
+      <div class="stat"><strong>সামাজিক উন্নয়ন</strong>একসাথে এগিয়ে চলা</div>
+    </div>
+  </div></div>
+
+  <div class="sec" id="about"><div class="wrap split">
+    <div class="visual"><svg viewBox="0 0 200 160" aria-hidden="true"><circle cx="100" cy="70" r="30"/><path d="M60 125c0-22 18-34 40-34s40 12 40 34"/></svg><img src="about.jpg" alt="" onerror="this.remove()"></div>
+    <div>
+      <h2>করজে হাসানা কী?</h2>
+      <p class="mu">করজে হাসানা হলো সুদ ছাড়া ঋণ। এখানে কেউ অতিরিক্ত এক টাকাও ফেরত দেয় না, যতটুকু নিয়েছেন ততটুকুই ফেরত দিতে হয়। প্রয়োজনের সময় মানুষ মানুষের পাশে দাঁড়ায়, আর সমাজে সহমর্মিতা ও ন্যায় প্রতিষ্ঠা পায়।</p>
+      <p style="margin-top:22px"><a class="btn ghost" href="#services">আরও জানুন</a></p>
+    </div>
+  </div></div>
+
+  <div class="sec alt" id="services"><div class="wrap">
+    <h2>সেবাসমূহ</h2><p class="lead">জীবনের প্রয়োজনের চারটি ক্ষেত্রে সুদমুক্ত সহায়তা।</p>
+    <div class="g4">
+      <div class="card lift"><svg class="ic"><use href="#i-biz"/></svg><h3>ব্যবসায়িক সহায়তা</h3><p>ছোট ব্যবসা শুরু বা চালিয়ে যাওয়ার জন্য মূলধন।</p></div>
+      <div class="card lift"><svg class="ic"><use href="#i-edu"/></svg><h3>শিক্ষা সহায়তা</h3><p>ভর্তি, বই ও পড়াশোনার খরচে সহায়তা।</p></div>
+      <div class="card lift"><svg class="ic"><use href="#i-med"/></svg><h3>চিকিৎসা সহায়তা</h3><p>চিকিৎসা ও ওষুধের খরচ মেটাতে সহায়তা।</p></div>
+      <div class="card lift"><svg class="ic"><use href="#i-emg"/></svg><h3>জরুরি আর্থিক সহায়তা</h3><p>হঠাৎ আসা প্রয়োজনে দ্রুত সাহায্য।</p></div>
+    </div>
+  </div></div>
+
+  <div class="sec"><div class="wrap">
+    <h2>কীভাবে কাজ করে</h2><p class="lead">চারটি সহজ ধাপে আপনার আবেদন সম্পন্ন হয়।</p>
+    <div class="steps">
+      <div class="step"><h3>অ্যাকাউন্ট তৈরি</h3><p>নাম, ইমেইল ও পাসওয়ার্ড দিয়ে নিবন্ধন করুন।</p></div>
+      <div class="step"><h3>আবেদন জমা</h3><p>প্রয়োজনের পরিমাণ ও কারণ লিখে আবেদন করুন।</p></div>
+      <div class="step"><h3>আবেদন যাচাই</h3><p>অ্যাডমিন আপনার আবেদন যাচাই করে সিদ্ধান্ত জানান।</p></div>
+      <div class="step"><h3>অর্থ বিতরণ</h3><p>অনুমোদনের পর অর্থ বিতরণ করা হয়।</p></div>
+    </div>
+  </div></div>
+
+  <div class="sec alt"><div class="wrap">
+    <h2>কেন আমাদের বেছে নেবেন</h2><p class="lead">স্বচ্ছতা ও আস্থাই আমাদের ভিত্তি।</p>
+    <div class="g3">
+      <div class="why"><svg class="ic"><use href="#i-ok"/></svg><div><b>সুদমুক্ত সহায়তা</b><span>কোনো সুদ বা অতিরিক্ত চার্জ নেই।</span></div></div>
+      <div class="why"><svg class="ic"><use href="#i-ok"/></svg><div><b>স্বচ্ছ প্রক্রিয়া</b><span>আবেদনের প্রতিটি অবস্থা দেখা যায়।</span></div></div>
+      <div class="why"><svg class="ic"><use href="#i-ok"/></svg><div><b>সহজ আবেদন</b><span>অনলাইনে কয়েকটি ধাপেই আবেদন।</span></div></div>
+      <div class="why"><svg class="ic"><use href="#i-ok"/></svg><div><b>সবার জন্য সুযোগ</b><span>যোগ্য যে কেউ আবেদন করতে পারেন।</span></div></div>
+      <div class="why"><svg class="ic"><use href="#i-ok"/></svg><div><b>নিরাপদ তথ্য</b><span>আপনার তথ্য নিরাপদে সংরক্ষিত থাকে।</span></div></div>
+      <div class="why"><svg class="ic"><use href="#i-ok"/></svg><div><b>মানবিক সহযোগিতা</b><span>মানুষের পাশে থাকাই আমাদের লক্ষ্য।</span></div></div>
+    </div>
+  </div></div>
+
+  <div class="sec" id="faq"><div class="wrap" style="max-width:820px">
+    <h2>প্রচলিত প্রশ্ন</h2>
+    <details><summary>করজে হাসানায় কি কোনো সুদ দিতে হয়?</summary><p>না। যতটুকু নেবেন, ততটুকুই ফেরত দিতে হবে।</p></details>
+    <details><summary>কীভাবে আবেদন করব?</summary><p>অ্যাকাউন্ট খুলে লগইন করুন, তারপর আবেদন ফর্ম পূরণ করে জমা দিন।</p></details>
+    <details><summary>ঋণ কীভাবে পরিশোধ করব?</summary><p>মাসিক কিস্তিতে অথবা নিজের সামর্থ্য অনুযায়ী, আবেদনের সময় বেছে নিতে পারবেন।</p></details>
+  </div></div>
+
+  <div class="sec alt authpage" id="apply"><div class="wrap authgrid">
+    <div class="brandside">
+      <img class="bgimg" src="auth.jpg" alt="" onerror="this.remove()">
+      <div class="inner">
+        <h2>সুদমুক্ত সমাজ গড়ি, সবার জন্য কল্যাণ</h2>
+        <p class="mu">সহজ শর্তে, স্বচ্ছ প্রক্রিয়ায় মানবিক সহযোগিতার মাধ্যমে পাশে আছি আমরা।</p>
+        <div class="ben">
+          <div><svg class="ic"><use href="#n-shield"/></svg>সুদমুক্ত সহায়তা</div>
+          <div><svg class="ic"><use href="#n-users"/></svg>স্বচ্ছ প্রক্রিয়া</div>
+          <div><svg class="ic"><use href="#i-emg"/></svg>সহজ আবেদন</div>
+          <div><svg class="ic"><use href="#i-med"/></svg>মানবিক সহযোগিতা</div>
+        </div>
+      </div>
+    </div>
+    <div class="card authcard" id="authCard">
+      <div class="abrand">
+        <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="14" height="14"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/></svg>
+        <b>করজে হাসানা</b>
+        <small>সুদমুক্ত সমাজ গড়ার উদ্যোগ</small>
+      </div>
+      <h3 id="authTitle">নতুন অ্যাকাউন্ট তৈরি করুন</h3>
+      <div id="nameField">
+        <label for="name">আপনার নাম</label>
+        <input id="name" placeholder="সম্পূর্ণ নাম" autocomplete="name">
+      </div>
+      <label for="email">ইমেইল</label>
+      <input id="email" type="email" placeholder="আপনার ইমেইল" autocomplete="email">
+      <label for="password">পাসওয়ার্ড</label>
+      <div class="pw">
+        <input id="password" type="password" placeholder="কমপক্ষে ৬ অক্ষর" autocomplete="current-password">
+        <button type="button" id="pwToggle" class="eye" aria-label="পাসওয়ার্ড দেখান">দেখান</button>
+      </div>
+      <button id="authBtn" class="primary wide">রেজিস্ট্রেশন করুন</button>
+      <p class="note">
+        <span id="switchText">আগে অ্যাকাউন্ট আছে?</span>
+        <button id="switchBtn" class="secondary">লগইন</button>
+      </p>
+      <div id="authMessage" class="message hidden"></div>
+    </div>
+  </div></div>
 </section>
 
+<div class="shell">
+<aside id="side" class="side">
+  <div class="adm">
+    <p class="lbl">অ্যাডমিন</p>
+    <a href="#adm-top"><svg class="ni"><use href="#n-home"/></svg>অ্যাডমিন ড্যাশবোর্ড</a>
+    <a href="#adm-apps"><svg class="ni"><use href="#n-file"/></svg>আবেদন ব্যবস্থাপনা</a>
+    <a href="#adm-repay"><svg class="ni"><use href="#n-card"/></svg>কিস্তি যাচাই</a>
+  </div>
+  <a href="#dash-top" class="on"><svg class="ni"><use href="#n-home"/></svg>ড্যাশবোর্ড</a>
+  <a href="#sec-apply"><svg class="ni"><use href="#n-edit"/></svg>নতুন আবেদন</a>
+  <a href="#sec-history"><svg class="ni"><use href="#n-file"/></svg>আমার আবেদন</a>
+  <a href="#sec-loans"><svg class="ni"><use href="#n-card"/></svg>কিস্তি পরিশোধ</a>
+  <a href="https://wa.me/8801893241507" target="_blank" rel="noopener"><svg class="ni"><use href="#n-help"/></svg>সাহায্য কেন্দ্র</a>
+  <button id="sideOut" type="button"><svg class="ni"><use href="#n-out"/></svg>লগ আউট</button>
+  <p class="tag">সুদমুক্ত সহযোগিতা • মানবিক উদ্যোগ</p>
+</aside>
+<div class="container">
 <section id="dashboard" class="hidden">
-  <div class="card">
-    <h2>আসসালামু আলাইকুম!</h2>
-    <p>স্বাগতম, <strong id="userName">সদস্য</strong></p>
-    <p id="userEmail" style="margin-top:8px;color:#66776c"></p>
+  <div class="card welcome" id="dash-top">
+    <img src="hero.jpg" alt="" onerror="this.remove()">
+    <div>
+      <h2>আসসালামু আলাইকুম!</h2>
+      <p>স্বাগতম, <strong id="userName">সদস্য</strong></p>
+      <p id="userEmail" class="mu" style="margin-top:8px"></p>
+      <p class="mu" style="margin-top:8px">করজে হাসানা পরিবারের সঙ্গে থাকার জন্য ধন্যবাদ।</p>
+    </div>
   </div>
 
   <div class="grid">
-    <div class="stat">উপলব্ধ তহবিল<strong>৳ ০</strong></div>
-    <div class="stat">আপনার বাকি ঋণ<strong id="statRemaining">৳ ০</strong></div>
+    <div class="stat"><strong>৳ ০</strong>উপলব্ধ তহবিল</div>
+    <div class="stat"><strong id="statRemaining">৳ ০</strong>আপনার বাকি ঋণ</div>
+    <div class="stat"><strong id="uiApps">০</strong>আমার মোট আবেদন</div>
+    <div class="stat"><strong id="uiApproved">০</strong>অনুমোদিত আবেদন</div>
+    <div class="stat"><strong id="uiDisbursed">৳ ০</strong>মোট বিতরণকৃত ঋণ</div>
   </div>
 
-  <div class="card" style="margin-top:20px">
+  <div class="two" style="margin-top:20px">
+    <div class="card">
+      <h2>আমার ঋণের অবস্থা</h2>
+      <div class="loanrow">
+        <div class="ring" id="uiRing"><b id="uiPct">০%</b></div>
+        <ul class="kv">
+          <li>পরিশোধিত<strong id="uiRepaid">৳ ০</strong></li>
+          <li>বাকি আছে<strong id="uiLeft">৳ ০</strong></li>
+          <li>পরবর্তী কিস্তি<strong id="uiNext">নেই</strong></li>
+        </ul>
+      </div>
+      <button class="primary wide" data-go="sec-loans">কিস্তি পরিশোধ করুন</button>
+    </div>
+    <div class="card">
+      <h2>দ্রুত অ্যাকশন</h2>
+      <div class="qa">
+        <button class="primary" data-go="sec-apply">নতুন আবেদন করুন</button>
+        <button class="ghost" data-go="sec-loans">কিস্তি পরিশোধ করুন</button>
+        <a class="btn ghost" href="https://wa.me/8801893241507" target="_blank" rel="noopener">সাহায্য নিন</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="sec-loans" style="margin-top:20px">
     <h2>আমার ঋণ ও পরিশোধ</h2>
     <div class="message">ঋণ ফেরত দেওয়ার পর এখানে পরিমাণ ও রেফারেন্স জানান। Admin যাচাই করলে বাকি ঋণ কমবে। কোনো সুদ বা অতিরিক্ত চার্জ নেই।</div>
     <div id="repayMessage" class="message hidden"></div>
     <div id="loanList">লোড হচ্ছে...</div>
   </div>
 
-  <div class="card">
+  <div class="card" id="sec-apply">
     <h2>ঋণের আবেদন</h2>
-    <label>কত টাকা প্রয়োজন?</label>
+    <label>কত টাকা প্রয়োজন?</label>
     <input id="loanAmount" type="number" min="1" max="1000000" placeholder="যেমন: ১০০০০">
-    <label>ঋণ নেওয়ার কারণ</label>
-    <textarea id="loanReason" rows="4" maxlength="1000" placeholder="কেন ঋণ প্রয়োজন লিখুন"></textarea>
+    <label>ঋণ নেওয়ার কারণ</label>
+    <textarea id="loanReason" rows="4" maxlength="1000" placeholder="কেন ঋণ প্রয়োজন লিখুন"></textarea>
     <label>পরিশোধের পদ্ধতি</label>
     <select id="repaymentType">
       <option value="monthly">মাসিক কিস্তিতে পরিশোধ</option>
-      <option value="flexible">নিজের সামর্থ্য অনুযায়ী পরিশোধ</option>
+      <option value="flexible">নিজের সামর্থ্য অনুযায়ী পরিশোধ</option>
     </select>
     <div id="installmentField">
       <label>কত মাসে পরিশোধ করবেন?</label>
@@ -109,11 +422,11 @@ footer{text-align:center;background:#064e3b;color:white;padding:22px;margin-top:
       </select>
     </div>
     <div id="installmentPreview" class="message">আনুমানিক মাসিক কিস্তি: ৳ ০</div>
-    <button id="applyBtn" class="primary" style="width:100%">আবেদন জমা দিন</button>
+    <button id="applyBtn" class="primary wide">আবেদন জমা দিন</button>
     <div id="loanMessage" class="message hidden"></div>
   </div>
 
-  <div class="card">
+  <div class="card" id="sec-history">
     <h2>আমার আবেদনের ইতিহাস</h2>
     <div id="applicationList">লোড হচ্ছে...</div>
   </div>
@@ -121,26 +434,86 @@ footer{text-align:center;background:#064e3b;color:white;padding:22px;margin-top:
 
 <!-- ADMIN PANEL -->
 <section id="adminPanel" class="hidden">
-  <div class="card admin">
-    <h2>⚙ ADMIN PANEL</h2>
-    <p>QARD HASAN - আবেদন ব্যবস্থাপনা</p>
+  <div class="card welcome" id="adm-top">
+    <img src="hero.jpg" alt="" onerror="this.remove()">
+    <div>
+      <h2>স্বাগতম, Admin!</h2>
+      <p class="mu">করজে হাসানা প্রশাসন প্যানেলে আপনাকে স্বাগতম।</p>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="stat"><strong id="admTotal">০</strong>মোট আবেদন</div>
+    <div class="stat w"><strong id="admPending">০</strong>অপেক্ষমাণ আবেদন</div>
+    <div class="stat"><strong id="admApproved">০</strong>অনুমোদিত আবেদন</div>
+    <div class="stat r"><strong id="admRejected">০</strong>বাতিল আবেদন</div>
+    <div class="stat w"><strong id="admRepayCount">০</strong>অপেক্ষমাণ ফেরত</div>
+    <div class="stat"><strong id="admRepayAmt">৳ ০</strong>অপেক্ষমাণ ফেরতের পরিমাণ</div>
+  </div>
+
+  <div class="two" style="margin-top:20px">
+    <div class="card">
+      <h2>আবেদনের অবস্থা</h2>
+      <div class="loanrow">
+        <div class="pie empty" id="admPie"></div>
+        <ul class="kv">
+          <li><span><i class="dt" style="background:var(--g2)"></i>অনুমোদিত</span><strong id="admA">০</strong></li>
+          <li><span><i class="dt" style="background:var(--warn)"></i>অপেক্ষমাণ</span><strong id="admP">০</strong></li>
+          <li><span><i class="dt" style="background:var(--red)"></i>বাতিল</span><strong id="admR">০</strong></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <h2>দ্রুত অ্যাকশন</h2>
+      <div class="qa">
+        <button class="primary" data-go="adm-apps">নতুন আবেদন দেখুন</button>
+        <button class="ghost" data-go="adm-repay">কিস্তি যাচাই করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="adm-apps" style="margin-top:20px">
+    <h2>আবেদন ব্যবস্থাপনা</h2>
     <div class="message">এখানে সদস্যদের ঋণের আবেদন দেখা ও যাচাই করা যাবে।</div>
     <h3>সকল আবেদন</h3>
+    <div class="tools">
+      <input id="admSearch" type="search" placeholder="ইমেইল, আইডি বা কারণ খুঁজুন" aria-label="আবেদন খুঁজুন">
+      <select id="admFilter" aria-label="অবস্থা অনুযায়ী ফিল্টার">
+        <option value="">সব অবস্থা</option>
+        <option value="pending">অপেক্ষমাণ</option>
+        <option value="approved">অনুমোদিত</option>
+        <option value="rejected">বাতিল</option>
+      </select>
+    </div>
     <div id="adminMessage" class="message hidden"></div>
     <div id="adminApplicationList">আবেদন লোড হচ্ছে...</div>
-    <h3 style="margin-top:24px">অপেক্ষমাণ ফেরত</h3>
+  </div>
+
+  <div class="card" id="adm-repay">
+    <h2>অপেক্ষমাণ ফেরত</h2>
     <div id="adminRepaymentList">লোড হচ্ছে...</div>
   </div>
 </section>
-
+</div>
 </div>
 
-<footer>
-  <h3>QARD HASAN</h3>
-  <p>সুদমুক্ত সহযোগিতা • মানবিক উদ্যোগ</p>
-  <p style="margin-top:8px">© 2026 QARD HASAN</p>
+<footer id="contact">
+  <div class="wrap fg">
+    <div>
+      <h3>করজে হাসানা (QARD HASAN)</h3>
+      <p>সুদমুক্ত সহযোগিতা • মানবিক উদ্যোগ</p>
+    </div>
+    <div class="guest"><h3>দ্রুত লিংক</h3><ul><li><a href="#top">হোম</a></li><li><a href="#about">আমাদের সম্পর্কে</a></li><li><a href="#services">সেবাসমূহ</a></li><li><a href="#apply">আবেদন করুন</a></li><li><a href="#faq">প্রচলিত প্রশ্ন</a></li></ul></div>
+    <div>
+      <h3>যোগাযোগ</h3>
+      <ul>
+        <li><a href="https://wa.me/8801893241507" target="_blank" rel="noopener">WhatsApp: 01893241507</a></li>
+        <li><a href="mailto:alaminabdullah339@gmail.com">alaminabdullah339@gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="copy">© 2026 QARD HASAN</div>
 </footer>
-
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
@@ -628,6 +1001,84 @@ async function decideRepayment(id,decision,vb,rb){
  }
  await loadAdminRepayments();
 }
+</script>
+<script>
+/* UI only: বাটন, মেনু, ফিল্টার ও পরিসংখ্যান (পর্দায় দেখানো তালিকা থেকে গোনা)। ডেটা বা অনুমতির কোনো কাজ এখানে নেই। */
+(function(){
+ const $=id=>document.getElementById(id);
+ document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{
+  const reg=b.dataset.mode==='register';
+  const isReg=!$('nameField').classList.contains('hidden');
+  if(isReg!==reg)$('switchBtn').click();
+  $('authCard').scrollIntoView({behavior:'smooth'});
+ });
+ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>$(b.dataset.go).scrollIntoView({behavior:'smooth'}));
+ $('burger').onclick=()=>$('side').classList.toggle('open');
+ $('sideOut').onclick=()=>$('logoutBtn').click();
+ document.querySelectorAll('#side a').forEach(a=>a.addEventListener('click',()=>{
+  $('side').classList.remove('open');
+  if(a.getAttribute('href').charAt(0)==='#'){document.querySelectorAll('#side a').forEach(x=>x.classList.remove('on'));a.classList.add('on')}
+ }));
+ const D='০১২৩৪৫৬৭৮৯';
+ const num=s=>Number(String(s).replace(/[০-৯]/g,d=>D.indexOf(d)).replace(/[^0-9]/g,''))||0;
+ const bn=n=>n.toLocaleString('bn-BD');
+ const tk=n=>'৳ '+bn(n);
+ const st=box=>{const t=box.textContent;return t.includes('অবস্থা: অনুমোদিত')?'approved':t.includes('অবস্থা: বাতিল')?'rejected':t.includes('অবস্থা: যাচাইয়ের অপেক্ষায়')?'pending':''};
+ function mark(list){list.forEach(a=>{const s=st(a);if(s)a.classList.add('st-'+s)})}
+ function upd(){
+  const apps=[...document.querySelectorAll('#applicationList .application')];
+  mark(apps);
+  $('uiApps').textContent=bn(apps.length);
+  $('uiApproved').textContent=bn(apps.filter(a=>st(a)==='approved').length);
+  let total=0,paid=0,left=0,next='';
+  document.querySelectorAll('#loanList .application p').forEach(p=>{
+   const t=p.textContent;
+   if(t.startsWith('মোট ঋণ:'))total+=num(t);
+   else if(t.startsWith('এ পর্যন্ত ফেরত:'))paid+=num(t);
+   else if(t.startsWith('বাকি ঋণ:'))left+=num(t);
+   else if(t.startsWith('পরবর্তী কিস্তির তারিখ:')&&!next)next=t.split(':').slice(1).join(':').trim();
+  });
+  const pct=total?Math.min(100,Math.round(paid*100/total)):0;
+  $('uiDisbursed').textContent=tk(total);
+  $('uiRepaid').textContent=tk(paid);
+  $('uiLeft').textContent=tk(left);
+  $('uiNext').textContent=next||'নেই';
+  $('uiPct').textContent=bn(pct)+'%';
+  $('uiRing').style.setProperty('--p',pct);
+ }
+ function filt(){
+  const q=$('admSearch').value.trim().toLowerCase(),f=$('admFilter').value;
+  document.querySelectorAll('#adminApplicationList .application').forEach(a=>{
+   a.style.display=(!q||a.textContent.toLowerCase().includes(q))&&(!f||st(a)===f)?'':'none';
+  });
+ }
+ function updAdmin(){
+  const apps=[...document.querySelectorAll('#adminApplicationList .application')];
+  mark(apps);
+  const n=apps.length,a=apps.filter(x=>st(x)==='approved').length,p=apps.filter(x=>st(x)==='pending').length,r=apps.filter(x=>st(x)==='rejected').length;
+  $('admTotal').textContent=bn(n);$('admApproved').textContent=bn(a);$('admPending').textContent=bn(p);$('admRejected').textContent=bn(r);
+  $('admA').textContent=bn(a);$('admP').textContent=bn(p);$('admR').textContent=bn(r);
+  const pie=$('admPie');pie.classList.toggle('empty',!n);
+  if(n){pie.style.setProperty('--a',a*100/n);pie.style.setProperty('--p',p*100/n)}
+  const rep=[...document.querySelectorAll('#adminRepaymentList .application')];
+  let amt=0;
+  rep.forEach(x=>x.querySelectorAll('p').forEach(q=>{if(q.textContent.startsWith('পরিমাণ:'))amt+=num(q.textContent)}));
+  $('admRepayCount').textContent=bn(rep.length);
+  $('admRepayAmt').textContent=tk(amt);
+  filt();
+ }
+ $('admSearch').addEventListener('input',filt);
+ $('admFilter').addEventListener('change',filt);
+ ['applicationList','loanList'].forEach(id=>new MutationObserver(upd).observe($(id),{childList:true}));
+ ['adminApplicationList','adminRepaymentList'].forEach(id=>new MutationObserver(updAdmin).observe($(id),{childList:true}));
+ $('pwToggle').onclick=()=>{
+  const show=$('password').type==='password';
+  $('password').type=show?'text':'password';
+  $('pwToggle').textContent=show?'লুকান':'দেখান';
+  $('pwToggle').setAttribute('aria-label',show?'পাসওয়ার্ড লুকান':'পাসওয়ার্ড দেখান');
+ };
+ window.addEventListener('load',()=>{if(!$('nameField').classList.contains('hidden'))$('switchBtn').click()});
+})();
 </script>
 </body>
 </html>
