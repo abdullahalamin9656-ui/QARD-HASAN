@@ -451,6 +451,15 @@ body:has(#adminPanel:not(.hidden)) .adm{display:flex}
     <div class="stat"><strong id="admRepayAmt">৳ ০</strong>অপেক্ষমাণ ফেরতের পরিমাণ</div>
   </div>
 
+  <div class="card" id="adm-fin" style="margin-top:20px">
+    <h2>আর্থিক সারাংশ <span id="modeBadge"></span></h2>
+    <div class="grid" id="adminSummary">লোড হচ্ছে...</div>
+    <h3 style="margin-top:20px">তহবিলে টাকা যোগ</h3>
+    <input id="fundAmount" type="number" min="1" placeholder="পরিমাণ (টাকা)">
+    <input id="fundNote" maxlength="200" placeholder="নোট (ঐচ্ছিক)">
+    <button class="primary" id="addFundBtn" style="width:100%">তহবিলে যোগ করুন</button>
+  </div>
+
   <div class="two" style="margin-top:20px">
     <div class="card">
       <h2>আবেদনের অবস্থা</h2>
@@ -492,6 +501,11 @@ body:has(#adminPanel:not(.hidden)) .adm{display:flex}
   <div class="card" id="adm-repay">
     <h2>অপেক্ষমাণ ফেরত</h2>
     <div id="adminRepaymentList">লোড হচ্ছে...</div>
+  </div>
+
+  <div class="card" id="adm-tx">
+    <h2>লেনদেনের ইতিহাস</h2>
+    <div id="adminTxList">লোড হচ্ছে...</div>
   </div>
 </section>
 </div>
@@ -648,6 +662,8 @@ onAuthStateChanged(auth,user=>{
   if(user.uid===ADMIN_UID){
    loadAdminApplications();
    loadAdminRepayments();
+   loadAdminSummary();
+   loadAdminTransactions();
   }
  }else{
   $("applicationList").textContent="লগইন করে আবেদন দেখুন।";
@@ -843,6 +859,7 @@ async function disburseLoan(id,btn){
   const r=await callApi("/admin/disburse",{method:"POST",body:JSON.stringify({applicationId:id})});
   if(r&&r.ok){
    message("adminMessage","বিতরণ রেকর্ড হয়েছে"+(r.test?" (টেস্ট)":"")+"। ঋণ ID: "+r.loanId);
+   loadAdminSummary();loadAdminTransactions();
   }else{
    message("adminMessage","বিতরণ হয়নি: "+((r&&r.error)||"অজানা সমস্যা"));
    btn.disabled=false;
@@ -1000,6 +1017,81 @@ async function decideRepayment(id,decision,vb,rb){
   message("adminMessage","সার্ভার error: "+e.message);
  }
  await loadAdminRepayments();
+ loadAdminSummary();loadAdminTransactions();
+}
+
+// ---------- Admin: আর্থিক সারাংশ, তহবিল, লেনদেন ----------
+async function loadAdminSummary(){
+ const box=$("adminSummary");
+ try{
+  const r=await callApi("/admin/summary");
+  if(!r||!r.ok){box.textContent="সারাংশ লোড হয়নি।";return}
+  $("modeBadge").textContent=r.mode==="test"?"(টেস্ট মোড)":"(বাস্তব মোড)";
+  box.innerHTML="";
+  [
+   ["উপলব্ধ তহবিল",money(r.available)],
+   ["মোট যোগ করা তহবিল",money(r.fundAdded)],
+   ["মোট বিতরণ",money(r.disbursed)],
+   ["মোট আদায়",money(r.recovered)],
+   ["বাকি ঋণ",money(r.outstanding)],
+   ["চলমান ঋণ",String(r.loansActive)],
+   ["পরিশোধিত ঋণ",String(r.loansClosed)],
+   ["সদস্য (লগইন করেছে)",String(r.members)]
+  ].forEach(([label,value])=>{
+   const d=document.createElement("div");
+   d.className="stat";
+   const st=document.createElement("strong");
+   st.textContent=value;
+   d.append(st,document.createTextNode(label));
+   box.appendChild(d);
+  });
+ }catch(e){
+  box.textContent="সার্ভার error: "+e.message;
+ }
+}
+
+async function addFundAction(){
+ if(!currentUser||currentUser.uid!==ADMIN_UID){
+  message("adminMessage","Admin অনুমতি নেই।");return;
+ }
+ const amount=Number($("fundAmount").value);
+ if(!Number.isSafeInteger(amount)||amount<=0){
+  message("adminMessage","সঠিক পরিমাণ (পূর্ণ সংখ্যা) লিখুন।");return;
+ }
+ if(!confirm("তহবিলে "+money(amount)+" যোগ হবে। নিশ্চিত?"))return;
+ const btn=$("addFundBtn");
+ btn.disabled=true;
+ try{
+  const r=await callApi("/admin/fund",{method:"POST",body:JSON.stringify({amount,note:$("fundNote").value.trim()})});
+  if(r&&r.ok){
+   message("adminMessage","তহবিলে "+money(r.amount)+" যোগ হয়েছে"+(r.test?" (টেস্ট)":"")+"।");
+   $("fundAmount").value="";$("fundNote").value="";
+   loadAdminSummary();
+  }else{
+   message("adminMessage","যোগ হয়নি: "+((r&&r.error)||"অজানা সমস্যা"));
+  }
+ }catch(e){
+  message("adminMessage","সার্ভার error: "+e.message);
+ }
+ btn.disabled=false;
+}
+$("addFundBtn").onclick=addFundAction;
+
+async function loadAdminTransactions(){
+ const list=$("adminTxList");
+ try{
+  const r=await callApi("/admin/transactions");
+  list.innerHTML="";
+  if(!r||!r.ok){list.textContent="লেনদেন লোড হয়নি।";return}
+  if(r.transactions.length===0){list.textContent="এখনো কোনো লেনদেন নেই।";return}
+  r.transactions.forEach(x=>{
+   const p=document.createElement("p");
+   p.textContent=String(x.created_at).slice(0,10)+" • "+(x.type==="disbursement"?"বিতরণ":"ফেরত")+" • "+money(x.amount)+(x.is_test===1?" (টেস্ট)":"");
+   list.appendChild(p);
+  });
+ }catch(e){
+  list.textContent="সার্ভার error: "+e.message;
+ }
 }
 </script>
 <script>
