@@ -6,9 +6,9 @@
 <title>QARD HASAN</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--warn:#F4C542;--red:#EF4444;--bg:#050B08;--bg2:#0B1510;--card:#101C15;--g:#16C94A;--g2:#39F56A;--tx:#fff;--mu:#A7B5AA;--bd:rgba(57,245,106,.2);--r:6px;--f:"Inter","Hind Siliguri","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root{--warn:#F4C542;--red:#EF4444;--bg:#050B08;--bg2:#0B1510;--card:#101C15;--g:#16C94A;--g2:#39F56A;--tx:#fff;--mu:#A7B5AA;--bd:rgba(57,245,106,.2);--r:6px;--f:"Inter","Noto Sans Bengali","Hind Siliguri",system-ui,-apple-system,"Segoe UI",sans-serif;--fh:"Manrope","Anek Bangla","Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
@@ -23,6 +23,15 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
 label{font-weight:600;letter-spacing:.01em}
 .logo small,.lbl-t small{font-weight:500}
 button,.btn{letter-spacing:.01em}
+/* হেডিং ও সংখ্যার জন্য আলাদা প্রিমিয়াম ফন্ট: Manrope (ইংরেজি) + Anek Bangla (বাংলা) */
+h1,h2,h3,.stat strong,.ring b,.logo b,.lbl-t b,.abrand b,.fbrand .fl b,.sb-prof b,.step::before{font-family:var(--fh)}
+h1{font-weight:800}
+h2,h3{font-weight:700}
+.stat strong{font-weight:800}
+.logo b,.lbl-t b,.abrand b,.fbrand .fl b{font-weight:800;letter-spacing:-.01em}
+.sb-h,.bdg,.lbl-t small,.logo small{font-family:"Inter","Noto Sans Bengali",sans-serif}
+body{font-weight:400;line-height:1.75}
+.card p,.lead,.mu{line-height:1.75}
 :focus-visible{outline:2px solid var(--g2);outline-offset:2px}
 .hidden{display:none!important}
 body:has(#authSection.hidden) .guest{display:none!important}
@@ -107,13 +116,95 @@ select option{background:var(--bg)}
 .admin{border-color:#C9A227}
 .admin h2{color:#E5C65B}
 /* footer */
-footer{background:var(--bg2);border-top:1px solid var(--bd);margin-top:56px;padding:48px 0 0;color:var(--mu);font-size:15px}
-.fg{display:grid;grid-template-columns:1.3fr 1fr 1.2fr;gap:32px;padding-bottom:36px}
-footer h3{color:var(--tx);font-size:17px;margin-bottom:12px}
-footer li{list-style:none;margin-bottom:6px}
-footer a:hover{color:var(--g2)}
+/* ===== স্টাইলিশ ফুটার ===== */
+footer{position:relative;background:linear-gradient(180deg,var(--bg2),#030806);border-top:1px solid var(--bd);margin-top:56px;padding:0;color:var(--mu);font-size:15px;overflow:hidden}
+footer::before{content:"";position:absolute;left:50%;top:0;width:60%;height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--g2),transparent)}
+footer ul{list-style:none}
 footer a{overflow-wrap:anywhere}
-.copy{border-top:1px solid var(--bd);padding:16px 0;text-align:center;font-size:14px}
+footer h3{color:var(--tx);font-size:17px;margin-bottom:14px;position:relative;padding-bottom:10px}
+footer h3::after{content:"";position:absolute;left:0;bottom:0;width:28px;height:2px;border-radius:2px;background:var(--g2)}
+.fcta{padding:40px 0 4px}
+.fcta-in{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:26px 28px;border:1px solid var(--bd);border-radius:18px;background:linear-gradient(135deg,rgba(22,201,74,.16),rgba(255,255,255,.02));box-shadow:0 0 40px rgba(22,201,74,.08)}
+.fcta-in h3{margin:0 0 4px;padding:0;font-size:20px}
+.fcta-in h3::after{display:none}
+.fcta-in p{color:var(--mu);font-size:15px}
+.fbtn{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;background:#25D366;color:#04120A;font-weight:700;transition:transform .2s,box-shadow .2s,background .2s}
+.fbtn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(37,211,102,.4);background:#3be37b}
+.wi{width:22px;height:22px;fill:currentColor;stroke:none;flex:none}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:40px;padding:40px 20px 34px}
+.fbrand .fl{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.fbrand .fl .mark{width:38px;height:38px;filter:drop-shadow(0 0 8px rgba(57,245,106,.5))}
+.fbrand .fl b{color:var(--tx);font-size:20px;line-height:1.2;display:block}
+.fbrand .fl small{font-size:11px;letter-spacing:.14em}
+.fbrand p{max-width:340px;margin-bottom:16px}
+.fsoc{display:flex;gap:10px}
+.fico{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--bd);background:rgba(255,255,255,.03);color:var(--tx);transition:transform .2s,background .2s,color .2s,border-color .2s,box-shadow .2s}
+.fico:hover{transform:translateY(-3px);background:var(--g);color:#04120A;border-color:var(--g2);box-shadow:0 8px 22px rgba(22,201,74,.35)}
+.fico .ni{width:20px;height:20px}
+.flinks li{margin-bottom:4px}
+.flinks a{position:relative;display:inline-block;padding:4px 0 4px 0;transition:color .2s,padding-left .2s}
+.flinks a::before{content:"›";position:absolute;left:0;opacity:0;color:var(--g2);transition:opacity .2s}
+.flinks a:hover{color:var(--g2);padding-left:14px}
+.flinks a:hover::before{opacity:1}
+.fcon li{margin-bottom:10px}
+.fcon a{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--bd);border-radius:12px;background:rgba(255,255,255,.02);color:var(--tx);transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
+.fcon a:hover{transform:translateX(4px);border-color:var(--g2);background:rgba(22,201,74,.1);box-shadow:0 0 18px rgba(22,201,74,.15)}
+.fcon .ci{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:50%;background:rgba(22,201,74,.15);color:var(--g2)}
+.fcon .ci .ni{width:18px;height:18px}
+.fcon .ci .wi{width:18px;height:18px}
+.fcon small{display:block;color:var(--mu);font-size:12px;line-height:1.3}
+.copy{border-top:1px solid var(--bd);padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;max-width:1160px;margin:0 auto}
+.totop{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;font-size:13px;border-radius:999px;background:transparent;color:var(--mu);border:1px solid var(--bd)}
+.totop:hover{color:#04120A;background:var(--g2);border-color:var(--g2);transform:translateY(-2px)}
+.totop .ni{width:15px;height:15px}
+/* ===== ফুটার: গ্লাস ইফেক্ট ও হোভার বাটন ===== */
+footer{background:radial-gradient(620px 320px at 12% 0,rgba(22,201,74,.16),transparent 70%),radial-gradient(520px 320px at 92% 100%,rgba(22,201,74,.11),transparent 70%),linear-gradient(180deg,#09130d,#030806)}
+.fg{gap:20px}
+.fg>div{padding:22px;border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 34px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);transition:border-color .3s,box-shadow .3s,transform .3s}
+.fg>div:hover{border-color:rgba(57,245,106,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 14px 40px rgba(0,0,0,.4),0 0 28px rgba(22,201,74,.12);transform:translateY(-3px)}
+.fcta-in{background:linear-gradient(135deg,rgba(22,201,74,.22),rgba(255,255,255,.05));border-color:rgba(57,245,106,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 14px 44px rgba(0,0,0,.4),0 0 40px rgba(22,201,74,.1);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.gb{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:#fff;font-weight:600;font-size:14.5px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.1);transition:transform .25s,border-color .25s,background .25s,box-shadow .25s}
+.gb::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .6s}
+.gb:hover::after{left:130%}
+.gb:hover{transform:translateY(-3px);border-color:var(--g2);background:rgba(22,201,74,.24);box-shadow:0 10px 26px rgba(22,201,74,.3),inset 0 1px 0 rgba(255,255,255,.15)}
+.gb.wa:hover{background:rgba(37,211,102,.32);border-color:#3be37b}
+.gb:active{transform:translateY(-1px) scale(.98)}
+.gb .ni{width:18px;height:18px}
+.gb .wi{width:18px;height:18px}
+.fgb{display:flex;flex-wrap:wrap;gap:10px}
+.flinks{display:flex;flex-wrap:wrap;gap:8px}
+.flinks li{margin:0}
+.flinks a{padding:8px 15px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .25s,background .25s,border-color .25s,box-shadow .25s,color .25s}
+.flinks a::before{display:none}
+.flinks a:hover{padding-left:15px;color:#fff;background:rgba(22,201,74,.22);border-color:var(--g2);transform:translateY(-3px);box-shadow:0 8px 20px rgba(22,201,74,.28)}
+.fcon a{background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.totop{background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-color:rgba(255,255,255,.15);transition:transform .25s,background .25s,color .25s,border-color .25s,box-shadow .25s}
+.totop:hover{box-shadow:0 8px 22px rgba(57,245,106,.3)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.fg>div,.fcta-in{background:#0c1a12}}
+/* ===== ভাসমান WhatsApp বাটন: সাধারণ সময় গোল, প্রতি ১০ সেকেন্ডে লম্বা হয় ===== */
+.wa-fab{position:fixed;right:14px;bottom:16px;z-index:50;height:56px;padding:0 8px;border-radius:28px;background:linear-gradient(135deg,#2be573 0%,#16b858 55%,#0f8f47 100%);color:#fff;display:flex;align-items:center;border:1px solid rgba(255,255,255,.28);box-shadow:0 8px 22px rgba(0,0,0,.5),0 0 18px rgba(37,211,102,.35),inset 0 1px 0 rgba(255,255,255,.35);text-decoration:none;white-space:nowrap;overflow:hidden;box-sizing:border-box;-webkit-tap-highlight-color:transparent;transition:padding .55s cubic-bezier(.25,.9,.3,1);animation:waIn .6s cubic-bezier(.2,.9,.3,1.2) both,waPulse 2.6s ease-out 1.2s infinite}
+.wa-fab:active{transform:scale(.96)}
+.wa-fab.open{padding-right:22px}
+.wa-fab::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);pointer-events:none}
+.wa-fab.open::after{animation:waShine 1s ease-in-out .35s 1 both}
+.wa-ic{position:relative;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;flex:none}
+.wa-ic svg{width:25px;height:25px;fill:#fff;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.wa-ic::before{content:"";position:absolute;top:1px;right:1px;width:10px;height:10px;border-radius:50%;background:#7dff9f;border:2px solid #16b858}
+.wa-fab.open .wa-ic{animation:waWiggle .6s ease .15s 1}
+.wa-tx{display:flex;flex-direction:column;gap:3px;text-align:left;max-width:0;margin-left:0;opacity:0;overflow:hidden;transition:max-width .55s cubic-bezier(.25,.9,.3,1),margin-left .55s cubic-bezier(.25,.9,.3,1),opacity .35s ease}
+.wa-fab.open .wa-tx{max-width:170px;margin-left:11px;opacity:1;transition-delay:0s,0s,.15s}
+.wa-tx small{font-size:11px;font-weight:500;letter-spacing:.6px;opacity:.9;text-transform:uppercase;line-height:1}
+.wa-tx b{font-size:16px;font-weight:700;line-height:1;text-shadow:0 1px 1px rgba(0,0,0,.2)}
+@keyframes waIn{from{transform:translateY(30px) scale(.9);opacity:0}to{transform:none;opacity:1}}
+@keyframes waPulse{0%{box-shadow:0 8px 22px rgba(0,0,0,.5),0 0 18px rgba(37,211,102,.35),inset 0 1px 0 rgba(255,255,255,.35),0 0 0 0 rgba(37,211,102,.55)}70%,100%{box-shadow:0 8px 22px rgba(0,0,0,.5),0 0 18px rgba(37,211,102,.35),inset 0 1px 0 rgba(255,255,255,.35),0 0 0 16px rgba(37,211,102,0)}}
+@keyframes waShine{0%{left:-60%}100%{left:130%}}
+@keyframes waWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}50%{transform:rotate(12deg)}75%{transform:rotate(-6deg)}}
+@media(prefers-reduced-motion:reduce){.wa-fab,.wa-fab::after,.wa-fab.open .wa-ic{animation:none}}
+/* পপ-আপ খোলা থাকলে পেজ স্ক্রল বন্ধ */
+html.lock,html.lock body{overflow:hidden}
+html.lock{padding-right:var(--sbw,0)}
+html.lock .wa-fab{opacity:0;pointer-events:none}
+.modal{overscroll-behavior:contain}
 /* ===== Premium Glass Sidebar ===== */
 .shell{--sw:264px;display:grid;grid-template-columns:calc(var(--sw) + 28px) minmax(0,1fr);padding-top:12px;transition:grid-template-columns .3s cubic-bezier(.4,0,.2,1);background:radial-gradient(520px 380px at 0 18%,rgba(22,201,74,.10),transparent 70%)}
 body:has(#authSection:not(.hidden)) .shell{display:block;padding-top:0;background:none}
@@ -304,6 +395,10 @@ body:has(#adminPanel:not(.hidden)) .sb-admin{display:block}
 <symbol id="n-up" viewBox="0 0 24 24"><path d="M12 21V9M7 14l5-5 5 5M5 3h14"/></symbol>
 <symbol id="n-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
 <symbol id="n-chev" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></symbol>
+<symbol id="n-top" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
 <symbol id="n-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></symbol>
 <symbol id="n-down" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></symbol>
 </defs></svg>
@@ -741,22 +836,75 @@ body:has(#adminPanel:not(.hidden)) .sb-admin{display:block}
 <div id="sbTip" class="sb-tip" role="tooltip"></div>
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
+<a class="wa-fab" id="waFab" href="https://wa.me/8801893241507?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20QARD%20HASAN%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp-এ যোগাযোগ করুন">
+  <span class="wa-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.003 3C8.83 3 3 8.83 3 16c0 2.29.6 4.52 1.74 6.49L3 29l6.7-1.72A12.94 12.94 0 0 0 16.003 29C23.17 29 29 23.17 29 16S23.17 3 16.003 3zm0 23.7c-2.04 0-4.04-.55-5.78-1.58l-.41-.25-3.98 1.02 1.06-3.88-.27-.43A10.67 10.67 0 0 1 5.3 16c0-5.9 4.8-10.7 10.7-10.7S26.7 10.1 26.7 16s-4.8 10.7-10.697 10.7zm5.87-8c-.32-.16-1.9-.94-2.2-1.05-.29-.1-.5-.16-.72.16-.21.32-.83 1.05-1.02 1.27-.19.21-.37.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.5.14-.66.14-.14.32-.37.48-.56.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66 0 1.57 1.15 3.09 1.31 3.3.16.21 2.25 3.44 5.45 4.82.76.33 1.36.52 1.82.67.76.24 1.46.21 2.01.13.61-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.61-.37z"/></svg></span>
+  <span class="wa-tx"><small>WhatsApp</small><b>যোগাযোগ করুন</b></span>
+</a>
+<script>
+(function(){
+ var btn=document.getElementById("waFab");
+ if(!btn)return;
+ if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ function expand(){
+  if(document.hidden||document.documentElement.classList.contains("lock"))return;
+  btn.classList.add("open");
+  setTimeout(function(){btn.classList.remove("open")},4000);
+ }
+ setInterval(expand,10000);
+})();
+</script>
+<script>
+/* স্বাগত ভয়েস (নিজের রেকর্ড করা অডিও): সাইট খোলার পর প্রথমবার ট্যাপ করলে একবার বাজবে। ফাইল: welcome.mp3 (বা welcome.m4a / welcome.ogg), index.html-এর পাশে রাখতে হবে */
+(function(){
+ try{if(sessionStorage.getItem("qhVoice")==="1")return}catch(e){}
+ var audio=document.createElement("audio");
+ audio.preload="auto";
+ [["welcome.mp3","audio/mpeg"],["welcome.m4a","audio/mp4"],["welcome.ogg","audio/ogg"]].forEach(function(p){
+  var s=document.createElement("source");s.src=p[0];s.type=p[1];audio.appendChild(s);
+ });
+ var armed=true;
+ function first(){
+  if(!armed)return;
+  armed=false;
+  ["pointerup","click","keydown"].forEach(function(ev){document.removeEventListener(ev,first,true)});
+  try{
+   var pr=audio.play();
+   if(pr&&pr.then)pr.then(function(){try{sessionStorage.setItem("qhVoice","1")}catch(e){}}).catch(function(){});
+  }catch(e){}
+ }
+ ["pointerup","click","keydown"].forEach(function(ev){document.addEventListener(ev,first,true)});
+})();
+</script>
+
 <footer id="contact">
+  <div class="fcta"><div class="wrap"><div class="fcta-in">
+    <div><h3>সাহায্য দরকার? আমাদের সঙ্গে কথা বলুন</h3><p>আবেদন বা ঋণ নিয়ে যেকোনো প্রশ্নে সরাসরি WhatsApp-এ যোগাযোগ করুন।</p></div>
+    <a class="fbtn" href="https://wa.me/8801893241507" target="_blank" rel="noopener"><svg class="wi"><use href="#i-wa"/></svg>WhatsApp-এ মেসেজ করুন</a>
+  </div></div></div>
   <div class="wrap fg">
-    <div>
-      <h3>করজে হাসানা (QARD HASAN)</h3>
-      <p>সুদমুক্ত সহযোগিতা • মানবিক উদ্যোগ</p>
+    <div class="fbrand">
+      <div class="fl">
+        <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="14" height="14"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/></svg>
+        <span><b>করজে হাসানা</b><small>QARD HASAN</small></span>
+      </div>
+      <p>সুদমুক্ত সহযোগিতা • মানবিক উদ্যোগ। সহজ শর্তে, স্বচ্ছ প্রক্রিয়ায় মানুষের পাশে থাকাই আমাদের লক্ষ্য।</p>
+      <div class="fgb">
+        <a class="gb wa" href="https://wa.me/8801893241507" target="_blank" rel="noopener"><svg class="wi"><use href="#i-wa"/></svg>WhatsApp</a>
+        <a class="gb" href="tel:01893241507"><svg class="ni"><use href="#i-phone"/></svg>কল করুন</a>
+        <a class="gb" href="mailto:alaminabdullah339@gmail.com"><svg class="ni"><use href="#i-mail"/></svg>ইমেইল</a>
+      </div>
     </div>
-    <div class="guest"><h3>দ্রুত লিংক</h3><ul><li><a href="#top">হোম</a></li><li><a href="#about">আমাদের সম্পর্কে</a></li><li><a href="#services">সেবাসমূহ</a></li><li><a href="#apply">আবেদন করুন</a></li><li><a href="#faq">প্রচলিত প্রশ্ন</a></li></ul></div>
+    <div class="guest"><h3>দ্রুত লিংক</h3><ul class="flinks"><li><a href="#top">হোম</a></li><li><a href="#about">আমাদের সম্পর্কে</a></li><li><a href="#services">সেবাসমূহ</a></li><li><a href="#apply">আবেদন করুন</a></li><li><a href="#faq">প্রচলিত প্রশ্ন</a></li></ul>
+      <div class="fgb" style="margin-top:18px"><button class="gb" type="button" data-mode="login">লগইন</button><button class="gb" type="button" data-mode="register">রেজিস্ট্রেশন</button></div></div>
     <div>
       <h3>যোগাযোগ</h3>
-      <ul>
-        <li><a href="https://wa.me/8801893241507" target="_blank" rel="noopener">WhatsApp: 01893241507</a></li>
-        <li><a href="mailto:alaminabdullah339@gmail.com">alaminabdullah339@gmail.com</a></li>
+      <ul class="fcon">
+        <li><a href="https://wa.me/8801893241507" target="_blank" rel="noopener"><span class="ci"><svg class="wi"><use href="#i-wa"/></svg></span><span><small>WhatsApp</small>01893241507</span></a></li>
+        <li><a href="mailto:alaminabdullah339@gmail.com"><span class="ci"><svg class="ni"><use href="#i-mail"/></svg></span><span><small>ইমেইল</small>alaminabdullah339@gmail.com</span></a></li>
       </ul>
     </div>
   </div>
-  <div class="copy">© 2026 QARD HASAN</div>
+  <div class="copy"><span>© 2026 QARD HASAN • সর্বস্বত্ব সংরক্ষিত</span><button type="button" class="totop" data-top><svg class="ni"><use href="#n-top"/></svg>উপরে যান</button></div>
 </footer>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
@@ -1619,6 +1767,18 @@ async function loadAdminTransactions(){
  }
  function net(){const on=navigator.onLine;$('sbDot').classList.toggle('off',!on);$('sbStat').textContent=on?'অনলাইন':'অফলাইন'}
  addEventListener('online',net);addEventListener('offline',net);net();
+ /* পপ-আপ বা মোবাইল মেনু খোলা থাকলে পেজ স্ক্রল বন্ধ */
+ const modals=[...document.querySelectorAll('.modal')],root=document.documentElement;
+ function syncLock(){
+  const open=modals.some(m=>!m.classList.contains('hidden'))||(side.classList.contains('open')&&mqMob.matches);
+  if(open===root.classList.contains('lock'))return;
+  if(open)root.style.setProperty('--sbw',(window.innerWidth-root.clientWidth)+'px');
+  root.classList.toggle('lock',open);
+ }
+ const lockObs=new MutationObserver(syncLock);
+ modals.forEach(m=>lockObs.observe(m,{attributes:true,attributeFilter:['class']}));
+ lockObs.observe(side,{attributes:true,attributeFilter:['class']});
+ document.querySelectorAll('[data-top]').forEach(b=>b.onclick=()=>scrollTo({top:0,behavior:'smooth'}));
  const D='০১২৩৪৫৬৭৮৯';
  const num=s=>Number(String(s).replace(/[০-৯]/g,d=>D.indexOf(d)).replace(/[^0-9]/g,''))||0;
  const bn=n=>n.toLocaleString('bn-BD');
@@ -1644,41 +1804,4 @@ async function loadAdminTransactions(){
   $('uiLeft').textContent=tk(left);
   $('uiNext').textContent=next||'নেই';
   $('uiPct').textContent=bn(pct)+'%';
-  $('uiRing').style.setProperty('--p',pct);
- }
- function filt(){
-  const q=$('admSearch').value.trim().toLowerCase(),f=$('admFilter').value;
-  document.querySelectorAll('#adminApplicationList .application').forEach(a=>{
-   a.style.display=(!q||a.textContent.toLowerCase().includes(q))&&(!f||st(a)===f)?'':'none';
-  });
- }
- function updAdmin(){
-  const apps=[...document.querySelectorAll('#adminApplicationList .application')];
-  mark(apps);
-  const n=apps.length,a=apps.filter(x=>st(x)==='approved').length,p=apps.filter(x=>st(x)==='pending').length,r=apps.filter(x=>st(x)==='rejected').length;
-  $('admTotal').textContent=bn(n);$('admApproved').textContent=bn(a);$('admPending').textContent=bn(p);$('admRejected').textContent=bn(r);
-  $('admA').textContent=bn(a);$('admP').textContent=bn(p);$('admR').textContent=bn(r);
-  const pie=$('admPie');pie.classList.toggle('empty',!n);
-  if(n){pie.style.setProperty('--a',a*100/n);pie.style.setProperty('--p',p*100/n)}
-  const rep=[...document.querySelectorAll('#adminRepaymentList .application')];
-  let amt=0;
-  rep.forEach(x=>x.querySelectorAll('p').forEach(q=>{if(q.textContent.startsWith('পরিমাণ:'))amt+=num(q.textContent)}));
-  $('admRepayCount').textContent=bn(rep.length);
-  $('admRepayAmt').textContent=tk(amt);
-  filt();
- }
- $('admSearch').addEventListener('input',filt);
- $('admFilter').addEventListener('change',filt);
- ['applicationList','loanList'].forEach(id=>new MutationObserver(upd).observe($(id),{childList:true}));
- ['adminApplicationList','adminRepaymentList'].forEach(id=>new MutationObserver(updAdmin).observe($(id),{childList:true}));
- $('pwToggle').onclick=()=>{
-  const show=$('password').type==='password';
-  $('password').type=show?'text':'password';
-  $('pwToggle').textContent=show?'লুকান':'দেখান';
-  $('pwToggle').setAttribute('aria-label',show?'পাসওয়ার্ড লুকান':'পাসওয়ার্ড দেখান');
- };
- window.addEventListener('load',()=>{if(!$('nameField').classList.contains('hidden'))$('switchBtn').click()});
-})();
-</script>
-</body>
-</html>
+  $('uiRing').style.setProperty('--
