@@ -508,6 +508,7 @@ body:has(#adminPanel:not(.hidden)) .adm{display:flex}
 
   <div class="card" id="adm-tx">
     <h2>লেনদেনের ইতিহাস</h2>
+    <button class="ghost" id="csvBtn" style="width:100%;margin-bottom:12px">CSV ডাউনলোড (সব লেনদেন)</button>
     <div id="adminTxList">লোড হচ্ছে...</div>
   </div>
 </section>
@@ -767,7 +768,12 @@ function loadApplications(user){
 // Admin: সকল আবেদন দেখা
 function loadAdminApplications(){
  const q=query(collection(db,"loanApplications"));
- stopAdminListener=onSnapshot(q,snapshot=>{
+ stopAdminListener=onSnapshot(q,async snapshot=>{
+  let disbursedApps=new Set();
+  try{
+   const lr=await callApi("/admin/loans");
+   if(lr&&lr.ok)disbursedApps=new Set(lr.loans.map(l=>l.application_id));
+  }catch(e){}
   $("adminApplicationList").innerHTML="";
   if(snapshot.empty){
    $("adminApplicationList").textContent="এখনো কোনো আবেদন নেই।";return;
@@ -817,11 +823,17 @@ function loadAdminApplications(){
    if(d.status==="approved"){
     const actions2=document.createElement("div");
     actions2.className="actions";
-    const disb=document.createElement("button");
-    disb.className="primary";
-    disb.textContent="ঋণ বিতরণ করুন";
-    disb.onclick=()=>disburseLoan(item.id,disb);
-    actions2.appendChild(disb);
+    if(disbursedApps.has(item.id)){
+     const done2=document.createElement("span");
+     done2.textContent="বিতরণ হয়েছে ✓";
+     actions2.appendChild(done2);
+    }else{
+     const disb=document.createElement("button");
+     disb.className="primary";
+     disb.textContent="ঋণ বিতরণ করুন";
+     disb.onclick=()=>disburseLoan(item.id,disb);
+     actions2.appendChild(disb);
+    }
     box.appendChild(actions2);
    }
 
@@ -842,7 +854,8 @@ async function changeStatus(id,status,approve,reject){
  approve.disabled=true;
  reject.disabled=true;
  try{
-  await updateDoc(doc(db,"loanApplications",id),{status});
+  const r=await callApi("/admin/decision",{method:"POST",body:JSON.stringify({applicationId:id,decision:status==="approved"?"approve":"reject"})});
+  if(!r||!r.ok)throw new Error(apiErr(r&&r.error));
   message("adminMessage",status==="approved"?"আবেদন অনুমোদিত হয়েছে।":"আবেদন বাতিল করা হয়েছে।");
  }catch(error){
   message("adminMessage","পরিবর্তন করা যায়নি: "+error.message);
@@ -863,15 +876,34 @@ async function disburseLoan(id,btn){
   const r=await callApi("/admin/disburse",{method:"POST",body:JSON.stringify({applicationId:id})});
   if(r&&r.ok){
    message("adminMessage","বিতরণ রেকর্ড হয়েছে"+(r.test?" (টেস্ট)":"")+"। ঋণ ID: "+r.loanId);
+   const done=document.createElement("span");
+   done.textContent="বিতরণ হয়েছে ✓";
+   btn.replaceWith(done);
    loadAdminSummary();loadAdminTransactions();
   }else{
-   message("adminMessage","বিতরণ হয়নি: "+((r&&r.error)||"অজানা সমস্যা"));
+   message("adminMessage","বিতরণ হয়নি: "+apiErr(r&&r.error));
    btn.disabled=false;
   }
  }catch(e){
   message("adminMessage","সার্ভার error: "+e.message);
   btn.disabled=false;
  }
+}
+
+// সার্ভারের error বার্তা বাংলায়
+function apiErr(code){
+ const m={
+  "Member already has an active loan":"এই সদস্যের একটি ঋণ এখনো চলমান আছে।",
+  "Insufficient fund or member already has an active loan":"তহবিল যথেষ্ট নয়, অথবা সদস্যের একটি ঋণ চলমান আছে।",
+  "Approval is not recorded in audit log":"অনুমোদন audit log-এ নেই। আবেদনটি প্যানেল থেকে অনুমোদন করা হয়নি।",
+  "Already disbursed":"এই আবেদনে আগেই বিতরণ হয়ে গেছে।",
+  "Application is not pending":"আবেদনটি এখন আর অপেক্ষমাণ নেই।",
+  "Application is not approved":"আবেদনটি অনুমোদিত নয়।",
+  "Status changed but audit log failed":"অবস্থা বদলেছে কিন্তু audit log লেখা যায়নি। সাপোর্টে জানান।",
+  "Forbidden":"অনুমতি নেই।",
+  "Unauthorized":"আবার লগইন করুন।"
+ };
+ return m[code]||code||"অজানা সমস্যা";
 }
 
 // ---------- ঋণ ও ফেরত (সদস্য) ----------
@@ -911,6 +943,18 @@ async function loadMyLoans(){
     const p=document.createElement("p");p.textContent=line;box.appendChild(p);
    });
 
+   if(loan.schedule&&loan.schedule.length){
+    const sh=document.createElement("p");
+    sh.textContent="কিস্তির তালিকা:";
+    sh.style.fontWeight="bold";
+    box.appendChild(sh);
+    loan.schedule.forEach(k=>{
+     const p=document.createElement("p");
+     p.textContent=bnN(k.n)+"ম কিস্তি • "+k.dueDate+" • "+money(k.amount)+" • "+(k.paid?"পরিশোধিত ✓":"বাকি");
+     box.appendChild(p);
+    });
+   }
+
    const hist=r.repayments.filter(x=>x.loan_id===loan.id);
    if(hist.length){
     const h=document.createElement("p");
@@ -920,6 +964,14 @@ async function loadMyLoans(){
     hist.forEach(x=>{
      const p=document.createElement("p");
      p.textContent=String(x.submitted_at).slice(0,10)+" • "+money(x.amount)+" • "+repayStatusText(x.status);
+     if(x.status==="verified"){
+      const rb=document.createElement("button");
+      rb.className="ghost";
+      rb.style.marginLeft="8px";
+      rb.textContent="রসিদ";
+      rb.onclick=()=>openReceipt(loan,x);
+      p.appendChild(rb);
+     }
      box.appendChild(p);
     });
    }
@@ -943,6 +995,45 @@ async function loadMyLoans(){
  }catch(e){
   list.textContent="সার্ভার error: "+e.message;
  }
+}
+
+function openReceipt(loan,x){
+ const w=window.open("","_blank");
+ if(!w){message("repayMessage","পপ-আপ বন্ধ আছে। অনুমতি দিয়ে আবার চাপুন।");return}
+ const d=w.document;
+ d.title="রসিদ - করজে হাসানা";
+ const meta=d.createElement("meta");
+ meta.name="viewport";meta.content="width=device-width, initial-scale=1";
+ d.head.appendChild(meta);
+ const st=d.createElement("style");
+ st.textContent="body{font-family:sans-serif;max-width:480px;margin:24px auto;padding:16px;color:#111}h1{font-size:20px;margin:0 0 4px}h2{font-size:14px;font-weight:normal;color:#444;margin:0}table{width:100%;border-collapse:collapse;margin:16px 0}td{padding:8px 4px;border-bottom:1px solid #ddd;font-size:14px;vertical-align:top;word-break:break-all}td:first-child{color:#555;width:40%;word-break:normal}.note{font-size:12px;color:#555;margin-top:18px}button{padding:10px 16px;font-size:14px;margin-top:16px}@media print{button{display:none}}";
+ d.head.appendChild(st);
+ const h1=d.createElement("h1");h1.textContent="করজে হাসানা";
+ const h2=d.createElement("h2");h2.textContent="ফেরতের রসিদ"+(loan.test?" (টেস্ট)":"");
+ const t=d.createElement("table");
+ [
+  ["রসিদ নম্বর",x.id],
+  ["ঋণ ID",loan.id],
+  ["ফেরতের পরিমাণ",money(x.amount)],
+  ["রেফারেন্স",x.reference||"নেই"],
+  ["জমার তারিখ",String(x.submitted_at).slice(0,10)],
+  ["যাচাইয়ের তারিখ",x.verified_at?String(x.verified_at).slice(0,10):"-"],
+  ["ঋণের মোট পরিমাণ",money(loan.principal)],
+  ["এ পর্যন্ত ফেরত (এই ঋণে)",money(loan.repaid)],
+  ["বাকি ঋণ (এখন)",money(loan.remaining)]
+ ].forEach(([a,b])=>{
+  const tr=d.createElement("tr");
+  const c1=d.createElement("td");c1.textContent=a;
+  const c2=d.createElement("td");c2.textContent=b;
+  tr.append(c1,c2);t.appendChild(tr);
+ });
+ const note=d.createElement("p");
+ note.className="note";
+ note.textContent="এটি সুদমুক্ত ঋণ। কোনো সুদ বা অতিরিক্ত চার্জ নেই।";
+ const pb=d.createElement("button");
+ pb.textContent="প্রিন্ট / PDF সংরক্ষণ";
+ pb.addEventListener("click",()=>w.print());
+ d.body.append(h1,h2,t,note,pb);
 }
 
 async function submitRepay(loanId,amt,ref,btn){
@@ -980,7 +1071,7 @@ async function loadAdminRepayments(){
    [
     "ফেরত ID: "+x.id,
     "ঋণ ID: "+x.loan_id,
-    "সদস্য UID: "+x.uid,
+    "সদস্য: "+((x.name?x.name+" • ":"")+(x.email||x.uid)),
     "পরিমাণ: "+money(x.amount)+(x.is_test===1?" (টেস্ট)":""),
     "রেফারেন্স: "+(x.reference||"নেই"),
     "তারিখ: "+String(x.submitted_at).slice(0,10)
@@ -1117,6 +1208,41 @@ async function downloadBackup(){
 }
 $("backupBtn").onclick=downloadBackup;
 
+function csvCell(v){
+ let t=v===null||v===undefined?"":String(v);
+ if(/^[=+\-@\t\r]/.test(t))t="'"+t;
+ return '"'+t.replace(/"/g,'""')+'"';
+}
+async function exportTxCsv(){
+ if(!currentUser||currentUser.uid!==ADMIN_UID){message("adminMessage","Admin অনুমতি নেই।");return}
+ const btn=$("csvBtn");
+ btn.disabled=true;
+ try{
+  const r=await callApi("/admin/transactions?all=1");
+  if(!r||!r.ok){message("adminMessage","CSV হয়নি: "+apiErr(r&&r.error));btn.disabled=false;return}
+  const head=["তারিখ","ধরন","পরিমাণ","মোড","সদস্যের ইমেইল","সদস্যের নাম","ঋণ ID","লেনদেন ID","নোট"];
+  const rows=r.transactions.map(x=>[
+   x.created_at,
+   x.type==="disbursement"?"বিতরণ":"ফেরত",
+   x.amount,
+   x.is_test===1?"টেস্ট":"বাস্তব",
+   x.email||"",x.name||"",x.loan_id,x.id,x.note||""
+  ]);
+  const csv="\uFEFF"+[head].concat(rows).map(row=>row.map(csvCell).join(",")).join("\r\n");
+  const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="qard-hasan-transactions-"+new Date().toISOString().slice(0,10)+".csv";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+  message("adminMessage","CSV ফাইল ডাউনলোড হয়েছে।");
+ }catch(e){
+  message("adminMessage","সার্ভার error: "+e.message);
+ }
+ btn.disabled=false;
+}
+$("csvBtn").onclick=exportTxCsv;
+
 async function loadAdminTransactions(){
  const list=$("adminTxList");
  try{
@@ -1126,7 +1252,7 @@ async function loadAdminTransactions(){
   if(r.transactions.length===0){list.textContent="এখনো কোনো লেনদেন নেই।";return}
   r.transactions.forEach(x=>{
    const p=document.createElement("p");
-   p.textContent=String(x.created_at).slice(0,10)+" • "+(x.type==="disbursement"?"বিতরণ":"ফেরত")+" • "+money(x.amount)+(x.is_test===1?" (টেস্ট)":"");
+   p.textContent=String(x.created_at).slice(0,10)+" • "+(x.type==="disbursement"?"বিতরণ":"ফেরত")+" • "+money(x.amount)+(x.is_test===1?" (টেস্ট)":"")+" • "+(x.name||x.email||"");
    list.appendChild(p);
   });
  }catch(e){
