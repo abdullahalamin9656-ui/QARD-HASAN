@@ -181,13 +181,25 @@ footer{background:radial-gradient(620px 320px at 12% 0,rgba(22,201,74,.16),trans
 .totop{background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-color:rgba(255,255,255,.15);transition:transform .25s,background .25s,color .25s,border-color .25s,box-shadow .25s}
 .totop:hover{box-shadow:0 8px 22px rgba(57,245,106,.3)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.fg>div,.fcta-in{background:#0c1a12}}
-/* ===== ভাসমান WhatsApp বাটন ===== */
-.wa-fab{position:fixed;right:14px;bottom:14px;z-index:50;width:72px;height:72px;display:block;filter:drop-shadow(0 8px 12px rgba(0,0,0,.55)) drop-shadow(0 0 10px rgba(37,211,102,.45));transition:transform .25s,filter .25s}
-.wa-fab svg{width:100%;height:100%;display:block;animation:waFloat 3s ease-in-out infinite}
-.wa-fab:hover{transform:scale(1.1) rotate(-6deg);filter:drop-shadow(0 10px 16px rgba(0,0,0,.6)) drop-shadow(0 0 18px rgba(37,211,102,.75))}
+/* ===== ভাসমান WhatsApp বাটন: সাধারণ সময় গোল, প্রতি ১০ সেকেন্ডে লম্বা হয় ===== */
+.wa-fab{position:fixed;right:14px;bottom:16px;z-index:50;height:56px;padding:0 8px;border-radius:28px;background:linear-gradient(135deg,#2be573 0%,#16b858 55%,#0f8f47 100%);color:#fff;display:flex;align-items:center;border:1px solid rgba(255,255,255,.28);box-shadow:0 8px 22px rgba(0,0,0,.5),0 0 18px rgba(37,211,102,.35),inset 0 1px 0 rgba(255,255,255,.35);text-decoration:none;white-space:nowrap;overflow:hidden;box-sizing:border-box;-webkit-tap-highlight-color:transparent;transition:padding .55s cubic-bezier(.25,.9,.3,1);animation:waIn .6s cubic-bezier(.2,.9,.3,1.2) both,waPulse 2.6s ease-out 1.2s infinite}
 .wa-fab:active{transform:scale(.96)}
-@keyframes waFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-@media(prefers-reduced-motion:reduce){.wa-fab svg{animation:none}}
+.wa-fab.open{padding-right:22px}
+.wa-fab::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);pointer-events:none}
+.wa-fab.open::after{animation:waShine 1s ease-in-out .35s 1 both}
+.wa-ic{position:relative;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;flex:none}
+.wa-ic svg{width:25px;height:25px;fill:#fff;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.wa-ic::before{content:"";position:absolute;top:1px;right:1px;width:10px;height:10px;border-radius:50%;background:#7dff9f;border:2px solid #16b858}
+.wa-fab.open .wa-ic{animation:waWiggle .6s ease .15s 1}
+.wa-tx{display:flex;flex-direction:column;gap:3px;text-align:left;max-width:0;margin-left:0;opacity:0;overflow:hidden;transition:max-width .55s cubic-bezier(.25,.9,.3,1),margin-left .55s cubic-bezier(.25,.9,.3,1),opacity .35s ease}
+.wa-fab.open .wa-tx{max-width:170px;margin-left:11px;opacity:1;transition-delay:0s,0s,.15s}
+.wa-tx small{font-size:11px;font-weight:500;letter-spacing:.6px;opacity:.9;text-transform:uppercase;line-height:1}
+.wa-tx b{font-size:16px;font-weight:700;line-height:1;text-shadow:0 1px 1px rgba(0,0,0,.2)}
+@keyframes waIn{from{transform:translateY(30px) scale(.9);opacity:0}to{transform:none;opacity:1}}
+@keyframes waPulse{0%{box-shadow:0 8px 22px rgba(0,0,0,.5),0 0 18px rgba(37,211,102,.35),inset 0 1px 0 rgba(255,255,255,.35),0 0 0 0 rgba(37,211,102,.55)}70%,100%{box-shadow:0 8px 22px rgba(0,0,0,.5),0 0 18px rgba(37,211,102,.35),inset 0 1px 0 rgba(255,255,255,.35),0 0 0 16px rgba(37,211,102,0)}}
+@keyframes waShine{0%{left:-60%}100%{left:130%}}
+@keyframes waWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}50%{transform:rotate(12deg)}75%{transform:rotate(-6deg)}}
+@media(prefers-reduced-motion:reduce){.wa-fab,.wa-fab::after,.wa-fab.open .wa-ic{animation:none}}
 /* পপ-আপ খোলা থাকলে পেজ স্ক্রল বন্ধ */
 html.lock,html.lock body{overflow:hidden}
 html.lock{padding-right:var(--sbw,0)}
@@ -824,15 +836,45 @@ body:has(#adminPanel:not(.hidden)) .sb-admin{display:block}
 <div id="sbTip" class="sb-tip" role="tooltip"></div>
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-<a class="wa-fab" href="https://wa.me/8801893241507" target="_blank" rel="noopener" aria-label="WhatsApp-এ যোগাযোগ করুন" title="WhatsApp-এ যোগাযোগ করুন">
-  <svg viewBox="0 0 64 64" aria-hidden="true">
-    <path d="M12 15H52L32 51Z" fill="#25D366" stroke="#25D366" stroke-width="9" stroke-linejoin="round"/>
-    <path d="M12 15H52L32 51Z" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.2" stroke-linejoin="round" transform="translate(0 -1)"/>
-    <circle cx="32" cy="26" r="11.5" fill="#fff"/>
-    <path d="M23.5 32.5L20 41.5L30 37Z" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
-    <path d="M22 22.2c.5 4.6 4.6 8.8 9.4 9.4l1.7-2.1-2.7-1.3-1.2.9a5.2 5.2 0 0 1-2.7-2.7l.9-1.2-1.3-2.7z" transform="translate(2.6 -.4)" fill="#1fb855"/>
-  </svg>
+<a class="wa-fab" id="waFab" href="https://wa.me/8801893241507?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20QARD%20HASAN%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp-এ যোগাযোগ করুন">
+  <span class="wa-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.003 3C8.83 3 3 8.83 3 16c0 2.29.6 4.52 1.74 6.49L3 29l6.7-1.72A12.94 12.94 0 0 0 16.003 29C23.17 29 29 23.17 29 16S23.17 3 16.003 3zm0 23.7c-2.04 0-4.04-.55-5.78-1.58l-.41-.25-3.98 1.02 1.06-3.88-.27-.43A10.67 10.67 0 0 1 5.3 16c0-5.9 4.8-10.7 10.7-10.7S26.7 10.1 26.7 16s-4.8 10.7-10.697 10.7zm5.87-8c-.32-.16-1.9-.94-2.2-1.05-.29-.1-.5-.16-.72.16-.21.32-.83 1.05-1.02 1.27-.19.21-.37.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.5.14-.66.14-.14.32-.37.48-.56.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66 0 1.57 1.15 3.09 1.31 3.3.16.21 2.25 3.44 5.45 4.82.76.33 1.36.52 1.82.67.76.24 1.46.21 2.01.13.61-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.61-.37z"/></svg></span>
+  <span class="wa-tx"><small>WhatsApp</small><b>যোগাযোগ করুন</b></span>
 </a>
+<script>
+(function(){
+ var btn=document.getElementById("waFab");
+ if(!btn)return;
+ if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ function expand(){
+  if(document.hidden||document.documentElement.classList.contains("lock"))return;
+  btn.classList.add("open");
+  setTimeout(function(){btn.classList.remove("open")},4000);
+ }
+ setInterval(expand,10000);
+})();
+</script>
+<script>
+/* স্বাগত ভয়েস (নিজের রেকর্ড করা অডিও): সাইট খোলার পর প্রথমবার ট্যাপ করলে একবার বাজবে। ফাইল: welcome.mp3 (বা welcome.m4a / welcome.ogg), index.html-এর পাশে রাখতে হবে */
+(function(){
+ try{if(sessionStorage.getItem("qhVoice")==="1")return}catch(e){}
+ var audio=document.createElement("audio");
+ audio.preload="auto";
+ [["welcome.mp3","audio/mpeg"],["welcome.m4a","audio/mp4"],["welcome.ogg","audio/ogg"]].forEach(function(p){
+  var s=document.createElement("source");s.src=p[0];s.type=p[1];audio.appendChild(s);
+ });
+ var armed=true;
+ function first(){
+  if(!armed)return;
+  armed=false;
+  ["pointerup","click","keydown"].forEach(function(ev){document.removeEventListener(ev,first,true)});
+  try{
+   var pr=audio.play();
+   if(pr&&pr.then)pr.then(function(){try{sessionStorage.setItem("qhVoice","1")}catch(e){}}).catch(function(){});
+  }catch(e){}
+ }
+ ["pointerup","click","keydown"].forEach(function(ev){document.addEventListener(ev,first,true)});
+})();
+</script>
 
 <footer id="contact">
   <div class="fcta"><div class="wrap"><div class="fcta-in">
@@ -1762,41 +1804,4 @@ async function loadAdminTransactions(){
   $('uiLeft').textContent=tk(left);
   $('uiNext').textContent=next||'নেই';
   $('uiPct').textContent=bn(pct)+'%';
-  $('uiRing').style.setProperty('--p',pct);
- }
- function filt(){
-  const q=$('admSearch').value.trim().toLowerCase(),f=$('admFilter').value;
-  document.querySelectorAll('#adminApplicationList .application').forEach(a=>{
-   a.style.display=(!q||a.textContent.toLowerCase().includes(q))&&(!f||st(a)===f)?'':'none';
-  });
- }
- function updAdmin(){
-  const apps=[...document.querySelectorAll('#adminApplicationList .application')];
-  mark(apps);
-  const n=apps.length,a=apps.filter(x=>st(x)==='approved').length,p=apps.filter(x=>st(x)==='pending').length,r=apps.filter(x=>st(x)==='rejected').length;
-  $('admTotal').textContent=bn(n);$('admApproved').textContent=bn(a);$('admPending').textContent=bn(p);$('admRejected').textContent=bn(r);
-  $('admA').textContent=bn(a);$('admP').textContent=bn(p);$('admR').textContent=bn(r);
-  const pie=$('admPie');pie.classList.toggle('empty',!n);
-  if(n){pie.style.setProperty('--a',a*100/n);pie.style.setProperty('--p',p*100/n)}
-  const rep=[...document.querySelectorAll('#adminRepaymentList .application')];
-  let amt=0;
-  rep.forEach(x=>x.querySelectorAll('p').forEach(q=>{if(q.textContent.startsWith('পরিমাণ:'))amt+=num(q.textContent)}));
-  $('admRepayCount').textContent=bn(rep.length);
-  $('admRepayAmt').textContent=tk(amt);
-  filt();
- }
- $('admSearch').addEventListener('input',filt);
- $('admFilter').addEventListener('change',filt);
- ['applicationList','loanList'].forEach(id=>new MutationObserver(upd).observe($(id),{childList:true}));
- ['adminApplicationList','adminRepaymentList'].forEach(id=>new MutationObserver(updAdmin).observe($(id),{childList:true}));
- $('pwToggle').onclick=()=>{
-  const show=$('password').type==='password';
-  $('password').type=show?'text':'password';
-  $('pwToggle').textContent=show?'লুকান':'দেখান';
-  $('pwToggle').setAttribute('aria-label',show?'পাসওয়ার্ড লুকান':'পাসওয়ার্ড দেখান');
- };
- window.addEventListener('load',()=>{if(!$('nameField').classList.contains('hidden'))$('switchBtn').click()});
-})();
-</script>
-</body>
-</html>
+  $('uiRing').style.setProperty('--
