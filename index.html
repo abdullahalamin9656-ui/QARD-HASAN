@@ -353,6 +353,15 @@ body:has(#adminPanel:not(.hidden)) .adm{display:flex}
 </aside>
 <div class="container">
 <section id="dashboard" class="hidden">
+  <div class="card hidden" id="verifyBanner" style="border-color:#b58900">
+    <h2>ইমেইল যাচাই করুন</h2>
+    <p class="mu">আপনার ইমেইলে একটি যাচাইয়ের লিংক পাঠানো হয়েছে। লিংকে চাপ দিয়ে নিচের "আমি যাচাই করেছি" বাটন চাপুন। ইমেইল না পেলে স্প্যাম ফোল্ডার দেখুন। ইমেইল যাচাই ছাড়া ঋণের আবেদন করা যাবে না।</p>
+    <div class="actions" style="margin-top:12px">
+      <button class="primary" id="verifyCheckBtn">আমি যাচাই করেছি</button>
+      <button class="ghost" id="verifyResendBtn">আবার পাঠান</button>
+    </div>
+    <div id="verifyMessage" class="message hidden"></div>
+  </div>
   <div class="card welcome" id="dash-top">
     <img src="hero.jpg" alt="" onerror="this.remove()">
     <div>
@@ -422,6 +431,33 @@ body:has(#adminPanel:not(.hidden)) .adm{display:flex}
       </select>
     </div>
     <div id="installmentPreview" class="message">আনুমানিক মাসিক কিস্তি: ৳ ০</div>
+    <details style="margin:14px 0">
+      <summary style="cursor:pointer">শর্তাবলি ও গোপনীয়তা নীতি (পড়ুন)</summary>
+      <div style="margin-top:10px;line-height:1.7">
+        <p><strong>শর্তাবলি</strong></p>
+        <ol style="padding-left:20px">
+          <li>এটি সম্পূর্ণ সুদমুক্ত ঋণ। শুধু নেওয়া মূল টাকা ফেরত দিতে হবে। কোনো সুদ, মুনাফা বা অতিরিক্ত চার্জ নেই।</li>
+          <li>আবেদন করলেই ঋণ পাওয়ার নিশ্চয়তা নেই। আবেদন যাচাই করে প্রশাসক অনুমোদন বা বাতিল করেন।</li>
+          <li>একজন সদস্যের একসঙ্গে একটির বেশি চলমান ঋণ থাকতে পারে না।</li>
+          <li>আবেদনে সত্য তথ্য দিতে হবে। ভুল বা মিথ্যা তথ্য পেলে আবেদন বাতিল হতে পারে।</li>
+          <li>অনুমোদন আর টাকা বিতরণ আলাদা বিষয়। বিতরণ হলে তবেই ঋণ চালু হয়।</li>
+          <li>ফেরত দেওয়ার পর সাইটে পরিমাণ ও রেফারেন্স জানাতে হবে। প্রশাসক টাকা পেয়েছেন নিশ্চিত করলে তবেই বাকি ঋণ কমে।</li>
+          <li>লেনদেনের রেকর্ড স্থায়ী। তা মোছা বা বদলানো যায় না। ভুল হলে প্রশাসকের সঙ্গে যোগাযোগ করুন।</li>
+          <li>এই শর্তাবলি পরিবর্তন হতে পারে।</li>
+        </ol>
+        <p style="margin-top:10px"><strong>গোপনীয়তা নীতি</strong></p>
+        <ul style="padding-left:20px">
+          <li>আমরা আপনার নাম, ইমেইল, ঋণের আবেদন এবং ঋণ ও লেনদেনের রেকর্ড সংরক্ষণ করি।</li>
+          <li>এই তথ্য শুধু ঋণ ব্যবস্থাপনা ও হিসাবের কাজে ব্যবহার হয়।</li>
+          <li>তথ্য Google Firebase ও Cloudflare সেবায় সংরক্ষিত থাকে।</li>
+          <li>আপনার তথ্য শুধু আপনি ও সাইটের প্রশাসক দেখতে পান।</li>
+        </ul>
+      </div>
+    </details>
+    <label style="display:flex;gap:10px;align-items:flex-start;margin:10px 0">
+      <input type="checkbox" id="termsCheck" style="width:auto;margin-top:5px">
+      <span>আমি শর্তাবলি ও গোপনীয়তা নীতি পড়েছি এবং সম্মত।</span>
+    </label>
     <button id="applyBtn" class="primary wide">আবেদন জমা দিন</button>
     <div id="loanMessage" class="message hidden"></div>
   </div>
@@ -538,7 +574,7 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase
 import {
  getAuth,createUserWithEmailAndPassword,
  signInWithEmailAndPassword,onAuthStateChanged,signOut,
- updateProfile
+ updateProfile,sendEmailVerification
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
 import {
@@ -620,6 +656,7 @@ $("authBtn").onclick=async()=>{
   if(registerMode){
    const result=await createUserWithEmailAndPassword(auth,email,password);
    await updateProfile(result.user,{displayName:name});
+   try{await sendEmailVerification(result.user)}catch(e){}
   }else{
    await signInWithEmailAndPassword(auth,email,password);
   }
@@ -632,6 +669,31 @@ $("authBtn").onclick=async()=>{
 
 $("logoutBtn").onclick=()=>signOut(auth);
 
+$("verifyResendBtn").onclick=async()=>{
+ if(!auth.currentUser)return;
+ try{
+  await sendEmailVerification(auth.currentUser);
+  message("verifyMessage","যাচাইয়ের ইমেইল আবার পাঠানো হয়েছে। স্প্যাম ফোল্ডারও দেখুন।");
+ }catch(e){
+  message("verifyMessage","পাঠানো যায়নি: "+friendlyError(e.code));
+ }
+};
+$("verifyCheckBtn").onclick=async()=>{
+ const u=auth.currentUser;
+ if(!u)return;
+ try{
+  await u.reload();
+  await u.getIdToken(true);
+  if(auth.currentUser.emailVerified){
+   $("verifyBanner").classList.add("hidden");
+  }else{
+   message("verifyMessage","এখনো যাচাই হয়নি। ইমেইলের লিংকে চাপ দিয়ে আবার চেষ্টা করুন।");
+  }
+ }catch(e){
+  message("verifyMessage","যাচাই করা যায়নি: "+friendlyError(e.code));
+ }
+};
+
 onAuthStateChanged(auth,user=>{
  currentUser=user;
  $("authSection").classList.toggle("hidden",!!user);
@@ -642,6 +704,7 @@ onAuthStateChanged(auth,user=>{
  if(stopAdminListener){stopAdminListener();stopAdminListener=null}
 
  $("adminPanel").classList.toggle("hidden",!(user&&user.uid===ADMIN_UID));
+ $("verifyBanner").classList.toggle("hidden",!(user&&!user.emailVerified));
 
  if(user){
   $("userEmail").textContent=user.email||"";
@@ -703,6 +766,13 @@ $("applyBtn").onclick=async()=>{
  }
  if(reason.length<5){
   message("loanMessage","ঋণের কারণ বিস্তারিত লিখুন।");return;
+ }
+
+ if(!currentUser.emailVerified){
+  message("loanMessage","আগে ইমেইল যাচাই করুন।");return;
+ }
+ if(!$("termsCheck").checked){
+  message("loanMessage","শর্তাবলিতে সম্মতি দিন।");return;
  }
 
  $("applyBtn").disabled=true;
