@@ -1,6 +1,32 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
+<script>
+/* সমস্যা ধরার ব্যানার (ডিবাগ): কোনো JavaScript error হলে পর্দার ওপরে লাল বার্তা দেখাবে। সমস্যা মিটলে এই পুরো <script> মুছে ফেলা যাবে */
+(function(){
+ function show(t){
+  try{
+   var d=document.getElementById("qhDbg");
+   if(!d){
+    d=document.createElement("div");d.id="qhDbg";
+    d.style.cssText="position:fixed;left:0;right:0;top:0;z-index:99999;background:#b00020;color:#fff;font:13px/1.4 sans-serif;padding:8px 12px;max-height:40vh;overflow:auto;white-space:pre-wrap";
+    d.onclick=function(){d.remove()};
+    (document.body||document.documentElement).appendChild(d);
+   }
+   d.textContent+=(d.textContent?"\n":"")+t;
+  }catch(e){}
+ }
+ window.addEventListener("error",function(e){show("ERROR: "+(e.message||"")+(e.filename?" @ "+e.filename.split("/").pop()+":"+e.lineno:""))});
+ window.addEventListener("unhandledrejection",function(e){show("ERROR: "+(e.reason&&e.reason.message?e.reason.message:e.reason))});
+ window.addEventListener("load",function(){
+  setTimeout(function(){
+   var sb=document.getElementById("switchBtn");
+   if(sb&&typeof sb.onclick!=="function")show("মূল স্ক্রিপ্ট (Firebase) লোড হয়নি। ইন্টারনেট/নেটওয়ার্ক পরীক্ষা করুন বা পাতা রিফ্রেশ করুন।");
+  },4000);
+ });
+})();
+</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>QARD HASAN</title>
@@ -1781,27 +1807,4 @@ async function loadAdminTransactions(){
  document.querySelectorAll('[data-top]').forEach(b=>b.onclick=()=>scrollTo({top:0,behavior:'smooth'}));
  const D='০১২৩৪৫৬৭৮৯';
  const num=s=>Number(String(s).replace(/[০-৯]/g,d=>D.indexOf(d)).replace(/[^0-9]/g,''))||0;
- const bn=n=>n.toLocaleString('bn-BD');
- const tk=n=>'৳ '+bn(n);
- const st=box=>{const t=box.textContent;return t.includes('অবস্থা: অনুমোদিত')?'approved':t.includes('অবস্থা: বাতিল')?'rejected':t.includes('অবস্থা: যাচাইয়ের অপেক্ষায়')?'pending':''};
- function mark(list){list.forEach(a=>{const s=st(a);if(s)a.classList.add('st-'+s)})}
- function upd(){
-  const apps=[...document.querySelectorAll('#applicationList .application')];
-  mark(apps);
-  $('uiApps').textContent=bn(apps.length);
-  $('uiApproved').textContent=bn(apps.filter(a=>st(a)==='approved').length);
-  let total=0,paid=0,left=0,next='';
-  document.querySelectorAll('#loanList .application p').forEach(p=>{
-   const t=p.textContent;
-   if(t.startsWith('মোট ঋণ:'))total+=num(t);
-   else if(t.startsWith('এ পর্যন্ত ফেরত:'))paid+=num(t);
-   else if(t.startsWith('বাকি ঋণ:'))left+=num(t);
-   else if(t.startsWith('পরবর্তী কিস্তির তারিখ:')&&!next)next=t.split(':').slice(1).join(':').trim();
-  });
-  const pct=total?Math.min(100,Math.round(paid*100/total)):0;
-  $('uiDisbursed').textContent=tk(total);
-  $('uiRepaid').textContent=tk(paid);
-  $('uiLeft').textContent=tk(left);
-  $('uiNext').textContent=next||'নেই';
-  $('uiPct').textContent=bn(pct)+'%';
-  $('uiRing').style.setProperty('--
+ const bn=n=>n.toLocaleStri
